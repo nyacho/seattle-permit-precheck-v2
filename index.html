@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Seattle Permit Precheck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: application form on the left (fields marked up like a reviewer's redline), score + numbered correction notice on the right, sticky on wide screens. */
+:root {
+  --paper: #f6f7f9;
+  --sheet: #ffffff;
+  --ink: #17212e;
+  --ink-2: #4a5666;
+  --ink-3: #7a8594;
+  --rule: #dde1e7;
+  --rule-2: #c7cdd6;
+  --accent: #1f5f8b;
+  --accent-soft: #e5eef5;
+  --red: #c4302b;
+  --red-soft: #fbeceb;
+  --amber: #a96500;
+  --amber-soft: #fdf3e2;
+  --blue: #2f6fb0;
+  --blue-soft: #e8f0f9;
+  --green: #2c7a4b;
+  --green-soft: #e6f3ec;
+  --z-low: #8cc5a1;
+  --z-mod: #e6c76a;
+  --z-elev: #e79a55;
+  --z-high: #d4574f;
+  --shadow: 0 1px 2px rgba(23,33,46,.06), 0 4px 16px rgba(23,33,46,.05);
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151c; --sheet: #171e27; --ink: #e6ebf1; --ink-2: #aeb8c5; --ink-3: #7f8a98;
+    --rule: #26303c; --rule-2: #35414f; --accent: #6fb0e0; --accent-soft: #1a2b3a;
+    --red: #f07a73; --red-soft: #3a1f1f; --amber: #f0b45a; --amber-soft: #382c17;
+    --blue: #7fb2eb; --blue-soft: #1a2a3d; --green: #6cc993; --green-soft: #17302a;
+    --z-low: #3f8a5c; --z-mod: #a88d34; --z-elev: #b06a31; --z-high: #b5443d;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10151c; --sheet: #171e27; --ink: #e6ebf1; --ink-2: #aeb8c5; --ink-3: #7f8a98;
+  --rule: #26303c; --rule-2: #35414f; --accent: #6fb0e0; --accent-soft: #1a2b3a;
+  --red: #f07a73; --red-soft: #3a1f1f; --amber: #f0b45a; --amber-soft: #382c17;
+  --blue: #7fb2eb; --blue-soft: #1a2a3d; --green: #6cc993; --green-soft: #17302a;
+  --z-low: #3f8a5c; --z-mod: #a88d34; --z-elev: #b06a31; --z-high: #b5443d;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+.mono { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+/* Masthead */
+.mast { border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-block: 18px 16px; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 { font-size: 1.45rem; font-weight: 800; }
+.brand .stamp { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); padding: 1px 7px; border-radius: 3px; transform: rotate(-2deg); display: inline-block; }
+.mast p { margin: 0; color: var(--ink-2); max-width: 62ch; font-size: .92rem; }
+
+/* Intake bar */
+.intake { padding-block: 20px 4px; display: grid; gap: 14px; }
+.intake-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 900px) { .intake-row { grid-template-columns: 1.35fr 1fr; } }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.label-sm { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.samples { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.sample { flex: 0 0 auto; scroll-snap-align: start; text-align: left; border: 1px solid var(--rule-2); background: var(--sheet); border-radius: 6px; padding: 7px 10px; cursor: pointer; display: grid; gap: 1px; min-width: 150px; max-width: 200px; }
+.sample:hover { border-color: var(--accent); }
+.sample[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.sample .pn { font-family: var(--f-mono); font-size: .8rem; font-weight: 500; }
+.sample .ty { font-size: .78rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools input[type="text"] { flex: 1 1 140px; min-width: 0; }
+.btn { border: 1px solid var(--rule-2); background: var(--sheet); border-radius: 6px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: .88rem; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--sheet); }
+.btn.primary:hover { filter: brightness(1.08); color: var(--sheet); }
+.btn.primary-soft { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--ink-2); padding-inline: 8px; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.status { font-size: .84rem; color: var(--ink-2); margin: 8px 0 0; min-height: 1.3em; }
+.status.err { color: var(--red); }
+.drop-hint { font-size: .8rem; color: var(--ink-3); }
+.row-pick { margin-top: 8px; width: 100%; }
+
+/* Main grid */
+.main { display: grid; grid-template-columns: 1fr; gap: 18px; padding-block: 14px 40px; align-items: start; }
+@media (max-width: 979px) { .side { order: -1; } }
+@media (min-width: 980px) { .main { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); } }
+
+/* Application sheet */
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.sheet-head h2 { font-size: 1.05rem; }
+.sheet-head .sub { font-size: .8rem; color: var(--ink-3); }
+.form { padding: 6px 18px 18px; display: grid; gap: 0; }
+fieldset { border: 0; margin: 0; padding: 14px 0 4px; border-top: 1px dashed var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+fieldset:first-of-type { border-top: 0; }
+.grp { grid-column: 1 / -1; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+@media (max-width: 560px) { fieldset { grid-template-columns: minmax(0, 1fr); } }
+.f { display: grid; gap: 4px; min-width: 0; position: relative; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-size: .82rem; font-weight: 600; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+.f label .code { font-family: var(--f-mono); font-weight: 400; font-size: .7rem; color: var(--ink-3); }
+.f input, .f select, .f textarea { width: 100%; min-width: 0; border: 1px solid var(--rule-2); background: var(--paper); border-radius: 5px; padding: 7px 9px; font-size: .92rem; }
+.f textarea { min-height: 78px; resize: vertical; line-height: 1.45; }
+.f input:focus, .f select:focus, .f textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.f .note { font-size: .78rem; line-height: 1.35; display: flex; gap: 6px; align-items: baseline; }
+.f .note .tag { font-family: var(--f-mono); font-size: .7rem; font-weight: 500; flex: none; }
+.f[data-sev="error"] input, .f[data-sev="error"] select, .f[data-sev="error"] textarea { border-color: var(--red); background: var(--red-soft); box-shadow: inset 3px 0 0 var(--red); }
+.f[data-sev="warning"] input, .f[data-sev="warning"] select, .f[data-sev="warning"] textarea { border-color: var(--amber); background: var(--amber-soft); box-shadow: inset 3px 0 0 var(--amber); }
+.f[data-sev="info"] input, .f[data-sev="info"] select, .f[data-sev="info"] textarea { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.f[data-sev="error"] .note { color: var(--red); }
+.f[data-sev="warning"] .note { color: var(--amber); }
+.f[data-sev="info"] .note { color: var(--blue); }
+.f.flash input, .f.flash select, .f.flash textarea { animation: flash 1.2s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 4px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .f.flash input, .f.flash select, .f.flash textarea { animation: none; } * { transition: none !important; } }
+
+/* Side: score */
+.side { display: grid; gap: 14px; min-width: 0; }
+.score { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 18px 18px; }
+.score-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.big { font-family: var(--f-display); font-weight: 800; font-size: 3.4rem; line-height: 1; letter-spacing: -0.03em; }
+.big small { font-size: 1.4rem; font-weight: 700; margin-left: 2px; }
+.band { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
+.band::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.band.low { color: var(--green); } .band.mod { color: var(--amber); } .band.elev { color: var(--z-elev); } .band.high { color: var(--red); }
+.score h2 { font-size: .95rem; margin: 2px 0 4px; }
+.score .lede { color: var(--ink-2); font-size: .88rem; margin: 6px 0 0; }
+.meter { position: relative; margin: 22px 0 8px; height: 50px; }
+.meter .track { position: absolute; left: 0; right: 0; top: 16px; height: 10px; border-radius: 5px; overflow: hidden; display: flex; }
+.meter .track span { height: 100%; }
+.meter .dots { position: absolute; left: 0; right: 0; top: 2px; height: 10px; }
+.meter .dots i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); transform: translateX(-50%); opacity: .75; }
+.meter .pin { position: absolute; top: 9px; width: 3px; height: 24px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); transition: left .35s ease; }
+.meter .pin::after { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--ink); }
+.meter .avg { position: absolute; top: 12px; height: 18px; border-left: 1.5px dashed var(--ink-2); }
+.meter .avg-l { position: absolute; top: 20px; font-size: .7rem; color: var(--ink-2); transform: translateX(-50%); white-space: nowrap; }
+.meter .ax { position: absolute; top: 32px; font-size: .7rem; color: var(--ink-3); font-family: var(--f-mono); transform: translateX(-50%); }
+.meter .ax.l { transform: none; } .meter .ax.r { transform: translateX(-100%); }
+.legend-line { font-size: .74rem; color: var(--ink-3); display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
+.legend-line i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); margin-right: 5px; vertical-align: middle; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.stat b { display: block; font-family: var(--f-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .75rem; color: var(--ink-3); line-height: 1.3; display: block; }
+.stat.e b { color: var(--red); } .stat.w b { color: var(--amber); } .stat.i b { color: var(--blue); }
+
+.outcome { margin-top: 12px; border-radius: 6px; padding: 10px 12px; font-size: .86rem; background: var(--accent-soft); display: grid; gap: 2px; }
+.outcome b { font-weight: 700; }
+.outcome .mut { color: var(--ink-2); font-size: .8rem; }
+
+/* Notice + drivers */
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px 16px; min-width: 0; }
+.card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.card-h h2 { font-size: 1rem; }
+.card-h .sub { font-size: .78rem; color: var(--ink-3); }
+.issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: c; }
+.issue { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; padding: 10px 0; border-top: 1px solid var(--rule); counter-increment: c; cursor: pointer; }
+.issue:first-child { border-top: 0; }
+.issue::before { content: counter(c); font-family: var(--f-mono); font-weight: 500; font-size: .8rem; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }
+.issue.error::before { color: var(--red); } .issue.warning::before { color: var(--amber); } .issue.info::before { color: var(--blue); }
+.issue .t { font-weight: 600; font-size: .9rem; line-height: 1.35; }
+.issue .d { grid-column: 2; font-size: .84rem; color: var(--ink-2); }
+.issue .k { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; margin-right: 6px; }
+.issue.error .k { color: var(--red); } .issue.warning .k { color: var(--amber); } .issue.info .k { color: var(--blue); }
+.issue:hover .t { text-decoration: underline; text-decoration-color: var(--rule-2); }
+.clean { padding: 10px 12px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-weight: 600; font-size: .88rem; }
+
+.drivers { display: grid; gap: 6px; }
+.drv { display: grid; grid-template-columns: minmax(0, 1fr) 110px 64px; gap: 10px; align-items: center; font-size: .84rem; }
+.drv .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drv .n em { font-style: normal; color: var(--ink-3); }
+.drv .bar { position: relative; height: 10px; }
+.drv .bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--rule-2); }
+.drv .bar span { position: absolute; top: 0; height: 100%; border-radius: 2px; }
+.drv .bar span.up { left: 50%; background: var(--z-high); }
+.drv .bar span.dn { right: 50%; background: var(--z-low); }
+.drv .v { white-space: nowrap; text-align: right; font-family: var(--f-mono); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.drv .v.up { color: var(--red); } .drv .v.dn { color: var(--green); }
+.drv-foot { font-size: .76rem; color: var(--ink-3); margin-top: 8px; }
+.teams { display: grid; gap: 7px; }
+.team { display: grid; grid-template-columns: minmax(0, 1fr) 110px 44px; gap: 10px; align-items: center; font-size: .84rem; }
+.team .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team .n em { font-style: normal; color: var(--ink-3); }
+.team .tb { height: 10px; border-radius: 2px; background: var(--rule); position: relative; overflow: hidden; }
+.team .tb span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--z-elev); border-radius: 2px; }
+.team .v { text-align: right; font-family: var(--f-mono); font-size: .78rem; font-variant-numeric: tabular-nums; }
+
+/* About */
+.about { border-top: 1px solid var(--rule); padding-block: 22px 34px; color: var(--ink-2); font-size: .86rem; }
+.about .wrap { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.about h3 { font-size: .9rem; color: var(--ink); margin-bottom: 6px; }
+.about p { margin: 0 0 8px; }
+.about dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+.about dt { color: var(--ink-3); } .about dd { margin: 0; font-variant-numeric: tabular-nums; }
+.selftest { font-family: var(--f-mono); font-size: .75rem; }
+.selftest.ok { color: var(--green); } .selftest.bad { color: var(--red); }
+.dragging .sheet { outline: 3px dashed var(--accent); outline-offset: 4px; }
+/* v2: document check */
+.doc-card .grp-h { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.doc-card .grp-h:first-of-type { margin-top: 4px; }
+.doc-card .src { font-size: .72rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.dtab { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.dtab th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 4px 8px 4px 0; vertical-align: top; white-space: nowrap; }
+.dtab td { padding: 4px 8px 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+.dtab td.how { color: var(--ink-3); font-size: .74rem; white-space: nowrap; }
+.dtab tr + tr th, .dtab tr + tr td { border-top: 1px solid var(--rule); }
+.cksum { font-size: .82rem; color: var(--ink-2); margin: 0 0 6px; }
+.cksum b.bad { color: var(--red); } .cksum b.ok { color: var(--green); } .cksum b.ask { color: var(--amber); }
+.cklist { list-style: none; margin: 0; padding: 0; }
+.ck { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: .84rem; }
+.ck:first-child { border-top: 0; }
+.ck .t { font-weight: 600; line-height: 1.35; }
+.ck .d { grid-column: 2; color: var(--ink-2); font-size: .8rem; line-height: 1.4; }
+.chip { align-self: start; justify-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.chip.ok { color: var(--green); background: var(--green-soft); } .chip.bad { color: var(--red); background: var(--red-soft); }
+.chip.ask { color: var(--amber); background: var(--amber-soft); } .chip.na { color: var(--ink-3); background: var(--paper); }
+.ckmore summary { cursor: pointer; font-size: .82rem; color: var(--accent); padding: 6px 0; }
+.privacy { font-size: .74rem; color: var(--ink-3); margin-top: 10px; }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Seattle Permit Precheck</h1>
+      <span class="stamp">Draft review</span>
+    </div>
+    <p>Load a building permit application to see the fields a plan reviewer is likely to flag, and the model's estimate of whether SDCI will send it back for corrections more than once.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intake" aria-label="Load an application">
+    <div class="intake-row">
+      <div class="panel">
+        <p class="label-sm">Real Seattle permits applied after the model's training window</p>
+        <div class="samples" id="samples" role="group" aria-label="Sample permits"></div>
+      </div>
+      <div class="panel">
+        <p class="label-sm">Or bring your own application</p>
+        <div class="tools">
+          <input type="text" id="lookup" class="mono" placeholder="Permit # e.g. 7125356-CN" aria-label="Seattle permit number" autocomplete="off" style="border:1px solid var(--rule-2);border-radius:6px;padding:7px 10px;background:var(--paper)">
+          <button class="btn primary" id="lookupBtn" type="button">Look up</button>
+          <label class="btn filebtn primary-soft">Upload PDF / Word<input type="file" id="docIn" multiple accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label>
+          <label class="btn filebtn">Upload CSV / JSON<input type="file" id="fileIn" accept=".csv,.json,text/csv,application/json"></label>
+          <button class="btn ghost" id="clearBtn" type="button">Blank form</button>
+        </div>
+        <select id="rowPick" class="row-pick" hidden aria-label="Choose a permit from the file"></select>
+        <p class="status" id="status" role="status"><span class="drop-hint">Upload your application form and plan set (PDF or Word): the page fills the form and checks them against SDCI's submittal checklist. Files are read in your browser and never uploaded. Look-ups query the City of Seattle Building Permits dataset; CSV/JSON files use the city's column names. You can also drop files on the form.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap main">
+    <form class="sheet" id="form" autocomplete="off" novalidate>
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheetTitle">Building permit application</h2>
+          <div class="sub" id="sheetSub">Edit any field and the review updates as you type.</div>
+        </div>
+        <span class="sub mono" id="dirty"></span>
+      </div>
+      <div class="form" id="fields"></div>
+    </form>
+
+    <aside class="side" aria-label="Review results">
+      <div class="score" id="scoreCard">
+        <div class="score-top">
+          <div>
+            <h2>Chance of repeat corrections</h2>
+            <div class="big num" id="pct">–</div>
+          </div>
+          <span class="band" id="band">–</span>
+        </div>
+        <p class="lede" id="lede"></p>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <div class="legend-line"><span><i></i>Each dot marks 5% of past applications</span><span>Dashed line: Seattle average, newest year</span></div>
+        <div class="stats">
+          <div class="stat e"><b id="nErr">0</b><span>errors to fix before submitting</span></div>
+          <div class="stat w"><b id="nWarn">0</b><span>items a reviewer will question</span></div>
+          <div class="stat i"><b id="nInfo">0</b><span>notes to double-check</span></div>
+        </div>
+        <div class="outcome" id="outcome" hidden></div>
+      </div>
+
+      <div class="card doc-card" id="docCard" hidden>
+        <div class="card-h"><h2>Submittal check</h2><span class="sub" id="docSub"></span></div>
+        <p class="grp-h">Read from your documents</p>
+        <div id="docFields"></div>
+        <p class="grp-h" id="docListH">SDCI submittal checklist</p>
+        <div id="docList"></div>
+        <p class="grp-h">Mistakes SDCI sees most often</p>
+        <div id="docMistakes"></div>
+        <p class="privacy">Text matching, not a plan review: it finds documents and labels, it can't judge whether a design meets code. SDCI's screeners decide what is required.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>Correction notice</h2><span class="sub">Click an item to jump to the field</span></div>
+        <ol class="issues" id="issues"></ol>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>What moves the score</h2><span class="sub">vs. an average Seattle application</span></div>
+        <div class="drivers" id="drivers"></div>
+        <p class="drv-foot">Points show how far each answer moves the chance up or down on its own. Field errors above are separate from the score: the model only knows the values entered.</p>
+      </div>
+
+      <div class="card" id="teamsCard" hidden>
+        <div class="card-h"><h2>Review teams to prepare for</h2><span class="sub" id="teamsSub"></span></div>
+        <div class="teams" id="teams"></div>
+        <p class="drv-foot" id="teamsFoot"></p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="about">
+  <div class="wrap">
+    <div>
+      <h3>What the score means</h3>
+      <p id="aboutTarget"></p>
+      <p id="aboutDays"></p>
+    </div>
+    <div>
+      <h3>The model</h3>
+      <dl id="aboutModel"></dl>
+    </div>
+    <div>
+      <h3>Model file</h3>
+      <p>The scoring model comes from the notebook's export cell (<span class="mono">permit_model.json</span>). Retrain the notebook on newer data and load the new file here.</p>
+      <div class="tools"><label class="btn filebtn">Load model file<input type="file" id="modelIn" accept=".json,application/json"></label></div>
+      <p class="selftest" id="selftest"></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const MODEL_DEFAULT = {"meta":{"generated":"2026-12-05","demo":false,"source":"City of Seattle open data: Plan Review (tqk8-y2z5) and Building Permits (76t5-zqzr)","min_review_cycles":3,"any_correction_rate":0.8953,"median_city_days_by_cycles":{"1":14.5,"2":34.0,"3":59.0,"4":98.0,"5":139.0,"6+":193.0},"permits_trained":13042,"permits_validated":5218,"applied_from":"2018-05-01","applied_to":"2025-12-01","base_rate":0.5301,"validation_auc":0.7778,"auc_set":"test","recent_rate":0.4517,"calibrated_on":"permits applied after 2024-12-01 through 2025-12-01","score_percentiles":[0.0042,0.0833,0.1493,0.1845,0.2182,0.2526,0.2873,0.325,0.3631,0.3999,0.4361,0.47,0.5051,0.5405,0.5825,0.6447,0.7819,0.9245,0.9508,0.97,0.999]},"model":{"intercept":0.23519292554781743,"numeric":{"log_cost":{"median":5.250422442158681,"mean":5.180823922516928,"std":0.7842966387319653,"coef":0.4288113239779292},"cost_missing":{"median":0.0,"mean":0.023309308388284006,"std":0.15088979506440703,"coef":0.034598656940060986},"housingunitsadded":{"median":0.0,"mean":1.8017942033430456,"std":16.776620598249767,"coef":0.03592806667777075},"housingunitsremoved":{"median":0.0,"mean":0.09354393497929765,"std":0.8512509637626838,"coef":0.031334651218092834},"has_related_landuse":{"median":0.0,"mean":0.06203036344119,"std":0.24121993898937158,"coef":0.2396949395398383},"has_contractor":{"median":0.0,"mean":0.09653427388437356,"std":0.2953338714662972,"coef":0.06451094178552573},"log_contractor_prior":{"median":0.0,"mean":0.029229536218800048,"std":0.20109473285457377,"coef":-0.029322542222553132},"contractor_prior_corr_rate":{"median":0.49953488372093025,"mean":0.4557747714978586,"std":0.11941329799702065,"coef":0.06263743824705359},"standard_dadu_plan":{"median":0.0,"mean":0.010887900628737924,"std":0.10377947801002109,"coef":-0.0350916176186764}},"categorical":{"permitclass":{"levels":{"Single Family/Duplex":-0.42608697525612027,"Commercial":0.0936177260975255,"Multifamily":-0.49074195780903396,"Institutional":-0.3496570280282314,"Industrial":-0.3026110200058987,"Vacant Land":0.45466147153121067,"Other":0.0,"Unknown":1.190661562753599},"baseline":-0.2854589783812824},"permittypedesc":{"levels":{"Addition/Alteration":0.4910653304607731,"New":2.504076066688961,"Demolition":-0.40547296009474354,"Tenant Improvment":-1.5466698136228503,"Temporary":-0.9653472980060239,"Change of Use Only - No Construction":0.6299387905178141,"Other":-0.505422579584129,"Unknown":-0.03232375707673789},"baseline":0.6889090081913218},"housingcategory":{"levels":{"Single-Family Add/Alt":0.17598858400742304,"Middle Housing":0.6731381434187101,"Commercial Add/Alt":-1.194498517315532,"Pre-Approved DADU Plans":-0.0017925475677508338,"Multifamily - Large":0.07064163745499856,"Multifamily - Other":1.1668900434889689,"Other":0.0,"Unknown":-0.7205235642037465},"baseline":-0.25287851116607374},"zoning":{"levels":{"SF 5000":-0.16987823763359333,"NR3":-0.008482467587107672,"LR1":-0.37806831455610296,"LR2":0.15728608869375138,"NR2":0.20258081171632317,"LR3":-0.05878299670476315,"SF 7200":-0.16207445871205223,"RSL":0.048704159532341064,"NC2":0.5831524252183866,"NC3":-0.4081317930566442,"Other":0.15266482016228217,"Unknown":0.2108737422102518},"baseline":0.14127442642901064},"dwellingunittype":{"levels":{"Detached Single-Family":-0.09398667275256557,"Accessory Dwelling, Attached":-0.401680072995783,"Accessory Dwelling, Detached":0.03063864866569948,"Townhouse":-0.02815805745187258,"Apartment":0.054804725575781255,"Rowhouse":0.10332663707670994,"Other":0.7359452560611207,"Unknown":-0.23104668489601735},"baseline":-0.19908786481050064},"originalzip":{"levels":{"98103":-0.11720333906575668,"98115":-0.1753601208472621,"98117":-0.15462521077249247,"98105":-0.20716764896911605,"98101":-0.18080029024283908,"98122":-0.1625733781846085,"98118":0.14744769574557892,"98125":0.12017057180647062,"98109":-0.058584276758487264,"98112":-0.2632824899650278,"98144":0.13860692991829338,"98107":-0.07256373851739958,"98104":-0.19772280191795685,"98108":0.319963284261811,"98116":0.22469662325507084,"98199":-0.059679019453648334,"98119":0.0338589168135915,"98106":0.22864047566109316,"98133":-0.016683915286953184,"98126":0.035029393402435896,"98136":0.3484909015689873,"98102":-0.08745924462131077,"98121":-0.27053752647898743,"98134":0.2822494412129054,"98177":0.20087818044233544,"98195":-0.12464958651804746,"98178":0.33115942345300275,"98146":-0.09582323210671848,"Other":0.025659725557536317,"Unknown":-0.022291964109435125},"baseline":-0.03005582409086378}},"calibration":{"a":-0.29702607572220874,"b":1.1335430199206065},"cost_cap":30563524.220000014,"smooth_k":5,"city_rate_end":0.5175109894069323},"reference":{"values":{"permitclass":{"Single Family/Duplex":{"rate":0.6217,"n":14230},"Commercial":{"rate":0.3305,"n":6792},"Multifamily":{"rate":0.5884,"n":3268},"Institutional":{"rate":0.4093,"n":1202},"Industrial":{"rate":0.5144,"n":451},"Vacant Land":{"rate":0.6034,"n":116}},"permittypedesc":{"Addition/Alteration":{"rate":0.477,"n":16611},"New":{"rate":0.9324,"n":5190},"Demolition":{"rate":0.296,"n":1980},"Tenant Improvment":{"rate":0.114,"n":1369},"Temporary":{"rate":0.1649,"n":194},"Change of Use Only - No Construction":{"rate":0.4928,"n":138},"Deconstruction":{"rate":0.3636,"n":11},"Relocation":{"rate":0.0,"n":6}},"housingcategory":{"Single-Family Add/Alt":{"rate":0.5344,"n":7023},"Middle Housing":{"rate":0.8457,"n":5436},"Commercial Add/Alt":{"rate":0.3615,"n":4675},"Pre-Approved DADU Plans":{"rate":0.5552,"n":290},"Multifamily - Large":{"rate":0.9669,"n":242},"Multifamily - Other":{"rate":0.8359,"n":128}},"zoning":{"NR3":{"rate":0.7277,"n":1829},"SF 5000":{"rate":0.7384,"n":1774},"LR1":{"rate":0.8213,"n":677},"LR2":{"rate":0.8422,"n":564},"NR2":{"rate":0.7271,"n":513},"LR3":{"rate":0.8486,"n":416},"SF 7200":{"rate":0.7641,"n":373},"RSL":{"rate":0.7895,"n":361},"NC2":{"rate":0.8548,"n":124},"NC3":{"rate":0.831,"n":71},"MR":{"rate":0.898,"n":49},"C1":{"rate":0.881,"n":42},"SF 9600":{"rate":0.7368,"n":38},"NC1":{"rate":0.7647,"n":34},"NR1":{"rate":0.8571,"n":28},"SM-UP":{"rate":0.9,"n":10},"HR":{"rate":0.8571,"n":7},"IG2":{"rate":0.1667,"n":6},"C2":{"rate":1.0,"n":5}},"dwellingunittype":{"Detached Single-Family":{"rate":0.6797,"n":2023},"Accessory Dwelling, Attached":{"rate":0.784,"n":1921},"Accessory Dwelling, Detached":{"rate":0.702,"n":1537},"Townhouse":{"rate":0.9143,"n":817},"Apartment":{"rate":0.802,"n":394},"Rowhouse":{"rate":0.9563,"n":320},"Small Efficiency Dwelling":{"rate":0.9811,"n":53},"Accessory Live/Work":{"rate":0.9412,"n":34},"Congregate Housing":{"rate":0.8571,"n":7},"Accessory Caretaker":{"rate":0.2,"n":5}},"originalzip":{"98115":{"rate":0.5623,"n":1869},"98103":{"rate":0.5606,"n":1855},"98117":{"rate":0.5895,"n":1413},"98105":{"rate":0.4989,"n":1315},"98118":{"rate":0.6251,"n":1315},"98101":{"rate":0.2245,"n":1274},"98122":{"rate":0.5224,"n":1252},"98125":{"rate":0.5908,"n":1173},"98109":{"rate":0.4578,"n":1090},"98112":{"rate":0.5432,"n":950},"98144":{"rate":0.6185,"n":949},"98107":{"rate":0.5864,"n":943},"98104":{"rate":0.2687,"n":934},"98116":{"rate":0.609,"n":885},"98108":{"rate":0.6222,"n":863},"98199":{"rate":0.5861,"n":848},"98119":{"rate":0.5652,"n":782},"98133":{"rate":0.553,"n":642},"98106":{"rate":0.6731,"n":624},"98126":{"rate":0.58,"n":619},"98136":{"rate":0.623,"n":565},"98102":{"rate":0.4871,"n":503},"98121":{"rate":0.3119,"n":481},"98134":{"rate":0.4035,"n":461},"98177":{"rate":0.652,"n":342},"98195":{"rate":0.3471,"n":170},"98178":{"rate":0.6757,"n":148},"98146":{"rate":0.5736,"n":129},"98154":{"rate":0.3333,"n":12}}},"cost_ranges":{"_all":{"p1":1000.0,"p5":9511.0,"p50":175000.0,"p95":2000000.0,"p99":19799230.0,"n":25504},"Commercial|":{"p1":1000.0,"p5":10000.0,"p50":140000.0,"p95":3500000.0,"p99":18000000.0,"n":6625},"Commercial|Addition/Alteration":{"p1":2390.0,"p5":10000.0,"p50":100000.0,"p95":2002843.0,"p99":8474034.0,"n":4679},"Commercial|Change of Use Only - No Construction":{"p1":1.0,"p5":1.0,"p50":5000.0,"p95":360834.0,"p99":3660000.0,"n":61},"Commercial|Demolition":{"p1":1.0,"p5":1000.0,"p50":100000.0,"p95":30563524.0,"p99":30563524.0,"n":181},"Commercial|New":{"p1":9250.0,"p5":20000.0,"p50":745806.0,"p95":23077267.0,"p99":30563524.0,"n":176},"Commercial|Temporary":{"p1":113.0,"p5":2000.0,"p50":75000.0,"p95":1000000.0,"p99":1000000.0,"n":110},"Commercial|Tenant Improvment":{"p1":7500.0,"p5":27000.0,"p50":250000.0,"p95":3500000.0,"p99":12000000.0,"n":1361},"Industrial|Addition/Alteration":{"p1":4220.0,"p5":10000.0,"p50":150000.0,"p95":2989500.0,"p99":15625871.0,"n":323},"Industrial|Demolition":{"p1":2721.0,"p5":8000.0,"p50":200000.0,"p95":13000000.0,"p99":24591926.0,"n":35},"Industrial|New":{"p1":15440.0,"p5":31503.0,"p50":329985.0,"p95":10660000.0,"p99":19757284.0,"n":33},"Institutional|":{"p1":1000.0,"p5":9260.0,"p50":245000.0,"p95":15160000.0,"p99":30563524.0,"n":1147},"Institutional|Addition/Alteration":{"p1":1000.0,"p5":10000.0,"p50":250000.0,"p95":4798400.0,"p99":14214743.0,"n":877},"Institutional|Demolition":{"p1":1.0,"p5":7250.0,"p50":185000.0,"p95":30563524.0,"p99":30563524.0,"n":70},"Institutional|New":{"p1":910.0,"p5":10000.0,"p50":320103.0,"p95":17140855.0,"p99":28488106.0,"n":92},"Multifamily|":{"p1":2000.0,"p5":10000.0,"p50":517900.0,"p95":15000000.0,"p99":30563524.0,"n":3170},"Multifamily|Addition/Alteration":{"p1":2000.0,"p5":8000.0,"p50":65000.0,"p95":1400000.0,"p99":4180000.0,"n":1511},"Multifamily|Demolition":{"p1":1.0,"p5":6750.0,"p50":1500000.0,"p95":30563524.0,"p99":30563524.0,"n":328},"Multifamily|New":{"p1":118172.0,"p5":324097.0,"p50":872961.0,"p95":12723484.0,"p99":29524718.0,"n":1227},"Single Family/Duplex|":{"p1":1500.0,"p5":8000.0,"p50":170000.0,"p95":772661.0,"p99":1400000.0,"n":14003},"Single Family/Duplex|Addition/Alteration":{"p1":1271.0,"p5":6000.0,"p50":93592.0,"p95":400000.0,"p99":628301.0,"n":9137},"Single Family/Duplex|Change of Use Only - No Construction":{"p1":1.0,"p5":1.0,"p50":5000.0,"p95":333834.0,"p99":496544.0,"n":34},"Single Family/Duplex|Demolition":{"p1":420.0,"p5":5000.0,"p50":600000.0,"p95":2000000.0,"p99":11663842.0,"n":961},"Single Family/Duplex|New":{"p1":50000.0,"p5":157996.0,"p50":499845.0,"p95":819908.0,"p99":1237472.0,"n":3623},"Vacant Land|Addition/Alteration":{"p1":632.0,"p5":5150.0,"p50":49714.0,"p95":1487500.0,"p99":2798000.0,"n":42},"Vacant Land|New":{"p1":701.0,"p5":32905.0,"p50":474270.0,"p95":3706072.0,"p99":5544337.0,"n":36},"Industrial|":{"p1":2500.0,"p5":9003.0,"p50":163856.0,"p95":6848415.0,"p99":20440309.0,"n":436},"Vacant Land|":{"p1":1.0,"p5":881.0,"p50":194000.0,"p95":1500000.0,"p99":4987000.0,"n":102}},"units_ranges":{"Commercial":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":0.0,"p99":27.0,"n":5062},"Industrial":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":0.0,"p99":0.0,"n":381},"Institutional":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":0.0,"p99":0.0,"n":1047},"Multifamily":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":46.0,"p99":151.0,"n":3066},"Single Family/Duplex":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":2.0,"p99":5.0,"n":13599},"Vacant Land":{"p1":0.0,"p5":0.0,"p50":0.0,"p95":2.0,"p99":7.0,"n":96}},"review_teams":{"Commercial":[{"team":"Geo Soils","rate":0.9018,"n":112},{"team":"Land Use","rate":0.8787,"n":338},{"team":"Shoring - Right of Way","rate":0.8101,"n":79},{"team":"Drainage","rate":0.8074,"n":618},{"team":"Housing","rate":0.8019,"n":106},{"team":"Revegetation","rate":0.7872,"n":47}],"Industrial":[{"team":"Drainage","rate":0.8429,"n":140},{"team":"Land Use","rate":0.8182,"n":44},{"team":"Structural Engineer","rate":0.766,"n":282},{"team":"Energy","rate":0.7538,"n":130},{"team":"Mechanical","rate":0.6596,"n":47},{"team":"Ordinance","rate":0.6239,"n":226}],"Institutional":[{"team":"Drainage","rate":0.8314,"n":350},{"team":"Geo Soils","rate":0.8125,"n":32},{"team":"Land Use","rate":0.75,"n":156},{"team":"Tree","rate":0.748,"n":127},{"team":"Revegetation","rate":0.7455,"n":55},{"team":"Structural Engineer","rate":0.7392,"n":671}],"Multifamily":[{"team":"Geo Soils","rate":0.977,"n":305},{"team":"Land Use","rate":0.9169,"n":830},{"team":"Drainage","rate":0.9163,"n":1648},{"team":"Mechanical","rate":0.8777,"n":139},{"team":"Shoring - Right of Way","rate":0.8706,"n":255},{"team":"Revegetation","rate":0.822,"n":118}],"Single Family/Duplex":[{"team":"Geo Soils","rate":0.9489,"n":587},{"team":"Drainage","rate":0.9296,"n":6734},{"team":"Land Use","rate":0.9247,"n":425},{"team":"ECA GeoTech","rate":0.8483,"n":3758},{"team":"Ordinance/Structural","rate":0.7991,"n":13064},{"team":"Ordinance","rate":0.7713,"n":1692}],"Vacant Land":[{"team":"Drainage","rate":0.9459,"n":74},{"team":"Energy","rate":0.7714,"n":35},{"team":"ECA GeoTech","rate":0.7347,"n":49},{"team":"Ordinance/Structural","rate":0.7,"n":40},{"team":"Structural Engineer","rate":0.6316,"n":57},{"team":"Zoning","rate":0.6017,"n":118}],"_all":[{"team":"Geo Soils","rate":0.9456,"n":1048},{"team":"Drainage","rate":0.9147,"n":9564},{"team":"Land Use","rate":0.8931,"n":1814},{"team":"Shoring - Right of Way","rate":0.8208,"n":452},{"team":"ECA GeoTech","rate":0.787,"n":5337},{"team":"Housing","rate":0.7832,"n":1928}]},"contractors":{"24TH PARALLEL LLC":[2,2],"3BLC":[2,1],"A & M HOMES LLC":[2,2],"A&R SOLAR CORP":[2,0],"A-FFIX LLC":[2,0],"ABBOTT CONSTRUCTION":[5,1],"ABSHER CONSTRUCTION":[8,8],"ACG, INC":[2,1],"ACS SEATTLE LLC":[2,1],"ADAMS CONSTRUCTION SERVICES INC":[3,3],"ADOBE BUILDERS":[3,2],"AEDIFEX, INC.":[2,1],"AINSLIE DAVIS CONSTRUCTION":[2,2],"AL LIND COMPANY":[2,1],"ALDRICH & ASSOCIATES INC":[3,1],"ALEXANDER HIEBERT":[2,1],"ALLIANCE PACIFIC NORTHWEST BUILDERS LLC (APNWB LLC)":[3,2],"ALLUVION HOMES LLC":[2,1],"AMERICAN CLASSIC HOMES":[4,3],"ANDERSEN CONSTRUCTION":[3,3],"ANDERSEN CONSTRUCTION COMPANY":[3,2],"ANDERSON CONSTRUCTION":[4,1],"ANDREW SOTTERO":[4,0],"ANGI RIVERA":[4,3],"ANNA DENSON":[3,3],"ARLETTA L VANHOOF":[15,0],"ARSENE CONSTRUCTION":[2,2],"ASHLEY REMODELING & CONST. INC":[2,1],"ASHWORTH HOMES LLC":[10,9],"AVARA CONSTRUCTION":[3,1],"AVARA CONSTRUCTION, INC":[2,0],"AVARA CONSTRUCTION, INC.":[4,2],"AXIOM CONSTRUCTORS LLC":[4,3],"BABBIT CONSTRUCTION COMPANY, LLC":[2,1],"BACH'S CONSTRUCTION INC":[2,1],"BAKSTAD CONSTRUCTION LLC":[3,1],"BATT + LEAR":[2,2],"BEAM TEAM CONSTRUCTION, INC.":[2,1],"BELFOR PROPERTY RESTORATION":[2,0],"BENDER CUSTOM CONSTRUCTION":[2,1],"BLACKWOOD BUILDERS GROUP LLC":[12,9],"BLANKET: 600 BROADWAY MED CTR":[2,0],"BLANKET: WELLS FARGO BUILDING":[2,1],"BLUEPRINT CAPITAL SERVICES LLC":[4,4],"BNB BUILDERS INC":[3,0],"BNBUILDERS":[6,4],"BNBUILDERS INC":[4,0],"BOYCE CONSTRUCTION INC.":[3,2],"BRUCE COMPANY":[3,2],"BRYDON D EAKINS":[2,1],"BUCHANAN GENERAL CONTRACTING COMPANY":[8,3],"BUILD SOUND LLC":[3,1],"BUILTWELL CO. LLC":[3,3],"CAMGENUITY LLC":[2,0],"CAPSTONE SOLUTIONS, INC.":[3,2],"CARROLL CONSTRUCTION":[3,1],"CASCADE BUILT LLC":[2,1],"CB CONSTRUCTION":[2,1],"CCM ARCHITECTURE PLLC":[2,2],"CDK CONSTRUCTION":[3,0],"CDK CONSTRUCTION SERVICES":[7,2],"CDK CONSTRUCTION SERVICES INC":[4,2],"CHAFFEY BUILDING GROUP LLC":[4,4],"CHAFFEY BUILDING GRP LLC":[2,1],"CHARTER CONSTRUCTION":[6,0],"CHESLEDON HOMES, LLC":[2,2],"CHINN CONSTRUCTION":[3,0],"CHINN CONSTRUCTION LLC":[5,2],"CHRIS MYERS":[2,2],"CLARK CONSTRUCTION":[2,2],"CLISE AGENCY, INC.":[2,2],"CMAC LLC":[2,2],"COASTAL CONSTRUCTION LLC":[2,1],"COLUMBIA BUILDERS INC":[2,2],"COLVOS CONSTRUCTION":[2,2],"COMMERCIAL CONSTRUCTION & MAINTENANCE CO., INC.":[2,1],"CONSTANTINE BUILDERS INC":[10,6],"CORVID GENERAL CONTRACTORS":[2,2],"CRAFTED DESIGN BUILD LLC":[2,1],"CRESCENT BUILDS":[5,3],"CRUISE LLC":[6,4],"D & R COMMUNICATIONS INC":[2,0],"DANIEL MCCUNE":[2,2],"DAVID OTTOLINO":[2,2],"DAVIS SCHUELLER INC":[6,1],"DEACON CONSTRUCTION":[2,1],"DESIGN BY OZ":[2,1],"DICKSON COMPANY":[4,4],"DLH INC":[3,1],"DMC LAND AND DESIGN":[5,2],"DOVETAIL GENERAL CONTRACTORS":[2,2],"DOWBUILT":[6,4],"DOWBUILT INC":[5,2],"DP INCORPORATED":[2,0],"DPR CONSTRUCTION":[7,3],"DWELL DEVELOPMENT LLC":[2,2],"DYNA CONTRACTING":[6,1],"DYNA CONTRACTING INC":[2,1],"EAKMAN CONSTRUCTION CO":[4,4],"EASTSIDE KITCHEN AND BATH":[2,1],"ECOWORKS HOMES INC":[2,1],"EDGE DEVELOPERS, LLC":[3,3],"ELLISON EXCAVATION LLC":[2,0],"ENGINEERED STRUCTURES, INC":[3,2],"ER CONSTRUCTION LLC":[2,1],"ERIC JON SOLEM":[3,3],"ERICSSON INC":[3,2],"EXXEL PACIFIC":[2,2],"EXXEL PACIFIC INC":[7,6],"FARWEST TENANT IMPROVEMENTS, INC.":[5,1],"FIDELIS MODERN HOMES":[2,2],"FLANIGAN GROUP DEVELOPMENT LLC":[2,2],"FORMA CONSTRUCTION COMPANY":[2,1],"FOUSHEE & ASSOCIATES INC":[2,0],"FOUSHEE AND ASSOCIATES":[2,1],"FULL CIRCLE CONSTRUCTION":[2,1],"FULLER LIVING CONSTRUCTION LLC":[3,2],"G3 BUILDERS":[2,2],"GASPAR'S CONSTRUCTION":[4,3],"GATEWAY CONSTRUCTION":[2,0],"GATEWAY CONSTRUCTION SERVICES":[7,0],"GERRY HOMES LLC":[5,4],"GLADSTONE CONSTRUCTION":[2,2],"GLENN FLOYD":[2,2],"GLY":[2,1],"GLY CONSTRUCTION":[11,8],"GOEDECKE BUILDERS":[2,1],"GOUDY CONSTRUCTION LLC":[3,2],"GRE CONSTRUCTION":[2,1],"GREEN WAY HOMES LLC":[3,3],"GREENCITY DEVELOPMENT LLC":[6,5],"GREWALZ CONSTRUCTION INC":[2,1],"GROUNDWORK PROPERTIES, INC.":[2,2],"HAAS DEVELOPMENT & CONSTRUCTIO":[2,2],"HARDESTY & ASSOCIATES INC.":[2,2],"HARJO CONSTRUCTION":[3,2],"HAWK MECHANICAL":[2,0],"HOFFMAN CONSTRUCTION":[2,2],"HOFFMAN RECONSTRUCTION":[2,1],"HOFFMAN RECONSTRUCTION LLC":[3,1],"HOLLAND CONSTRUCTION INC":[2,1],"HORIZON RETAIL CONSTRUCTION INC":[3,1],"HOWARD S WRIGHT":[6,4],"HOWARD S WRIGHT CONSTRUCTION":[2,1],"HST CONSTRUCTION INC":[4,1],"ID CONSTRUCTION GROUP INC":[6,4],"J R ABBOTT CONSTRUCTION INC":[2,1],"J.R. ABBOTT CONSTRUCTION INC":[3,2],"JAKE'S D CORPORATION":[5,5],"JAMESON GRIGGS":[2,1],"JAMISON CONSTRUCTION SERVICES, LLC":[3,3],"JAS DESIGN BUILD":[4,3],"JAS DESIGN BUILD, INC.":[5,2],"JEFF HUGHES":[2,0],"JH KELLY":[3,2],"JIMMY TANG":[2,1],"JOSE FRANCISCO OSUNA PINEDA":[2,2],"JOSEPH MCKINSTRY CONSTR CO":[2,2],"JOSEPH MCKINSTRY CONSTRUCTION":[4,4],"JOY INC":[2,1],"JR ABBOTT CONSTRUCTION INC":[2,2],"JTM CONSTRUCTION":[10,4],"KARLSTROM ASSOCIATES":[3,3],"KARLSTROM ASSOCIATES INC":[4,1],"KATERRA":[3,3],"KATERRA CONSTRUCTION":[2,2],"KCM CONSTRUCTION LLC":[2,1],"KENNETH LIGHTWIES":[2,2],"KOHARY BUILDERS LLC":[2,1],"KOHL CONST. & REMODELING INC":[3,2],"KOREY H YADA":[5,3],"KURKOV CONSTRUCTION":[2,1],"LEASE CRUTCHER LEWIS":[17,11],"LEASE CRUTCHER LEWIS WA LLC":[3,2],"LEGACY TELECOMMUNICATIONS":[2,1],"LEONARD MILLS":[2,0],"LEWIS CONSTRUCTION GROUP LLC":[2,1],"LGC UW PORTFOLIO I LLC":[2,1],"LINMAK CONSTRUCTION":[2,2],"LOWE-NORTH CONSTRUCTION INC":[2,1],"MA MORTENSON COMPANY":[2,2],"MARK SEXAUER":[2,2],"MARPAC CONSTRUCTION":[4,4],"MARTHA LUNA":[2,0],"MASTEC":[5,0],"MASTEC NETWORK SOLUTION":[18,1],"MASTEC NETWORK SOLUTIONS":[4,0],"MASTEC NETWORK SOLUTIONS INC":[3,1],"MASTEC NETWORK SOLUTIONS, LLC":[17,2],"MASTEC SOLUTIONS":[3,0],"MATVEY CONSTRUCTION INC":[11,1],"MATVEY FOUNDATION REPAIR":[7,3],"MATVEY FOUNDATION REPAIR INC":[6,3],"MCLEOD CONSTRUCTION":[5,1],"MCLEOD CONSTRUCTION LLC":[2,0],"METHOD CONSTRUCTION":[3,2],"METIS CONSTRUCTION":[4,3],"METROPOLITAN CONTRACTING LLC":[3,2],"MJR CONSTRUCTORS":[2,0],"MORINA HOMES CORPORATION":[3,2],"MORTENSON CONSTRUCTION":[2,1],"MOUNTAIN TOP BUILDERS":[3,0],"MRJ CONSTRUCTORS":[3,2],"MRN HOMES LLC":[9,9],"MY-WAY CONSTRUCTION LLC":[3,0],"MYKABIN":[3,1],"MYKABIN LLC":[7,4],"NEW CITY HOMES LLC (CORRUPTED)":[7,7],"NEW PATH HOMES, LLC":[5,5],"NOBLE RIDGE CONSTRUCTION INC":[2,0],"NW CONTOUR BUILDING CO":[2,1],"OLEG GIDENKO":[2,2],"OLSEN ANDERSON CONSTRUCTION LLC":[5,5],"OSCAR VILLA":[3,3],"PACIFIC RED DOOR DEVELOPMENT":[2,2],"PAL PROPERTIES LLC":[2,0],"PANTERRA CONSTRUCTION":[2,1],"PARAMOUNT HOME BUILDERS LLC":[2,2],"PCL CONSTRUCTION SRVC INC":[4,0],"PEAK GENERAL CONTRACTING":[3,3],"PEAK GENERAL CONTRACTING LLC":[2,2],"PHOENIX CONSTRUCTION":[2,1],"PLUM PROJECTS LLC":[3,3],"PLUMB LEVEL SQUARE LLC":[4,3],"PORT OF SEATTLE ENVIRONMENTAL PLANNING AND PERMITTING":[3,1],"POTTER CONSTRUCTION":[3,1],"POULIN CONSTRUCTION INC":[3,3],"PRIMARIUS LLC":[2,0],"PRO.COM":[2,1],"PROMONDO LLC":[5,5],"PUGET SOUND SOLAR LLC":[3,0],"R&R FOUNDATION SPECIALIST":[6,5],"R&R FOUNDATION SPECIALIST LLC":[2,1],"RAFN COMPANY":[10,8],"RAINIER CUSTOM HOMES":[2,2],"RAM JACK WEST":[17,10],"REMODEL PROS LLC":[2,2],"RENEWAL REMODELS & ADDITIONS":[2,1],"REVOLUTION CUSTOM BUILDERS":[3,3],"REVOLUTION CUSTOM BUILDERS LLC":[4,2],"RHINE DEMOLITION LLC":[2,1],"RIDGELINE CONSTRUCTION NW INC.":[2,2],"RIFT CUT CONSTRUCTION LLC":[3,1],"RKC CONSTRUCTION INC":[2,2],"ROBERT J HENRIKSON":[2,1],"ROLAND DEVELOPMENT LLC":[3,2],"RUBICON CONSTRUCTION LLC":[2,1],"RW ANDERSON HOMES":[6,4],"RYAN VYTLACIL":[3,1],"SAGE HOMES NORTHWEST LLC":[7,4],"SBI CONSTRUCTION":[3,1],"SCHINDLER ELEVATOR CORP":[3,1],"SCHUCHART":[2,0],"SCHUCHART CORP":[2,1],"SCHULTZ MILLER INC":[4,4],"SCOTT SOLBERG":[3,2],"SEA CON LLC":[2,1],"SEABORN PILE DRIVING CO":[7,1],"SEATTLE CITY LIGHT":[4,3],"SEATTLE CONSTRUCTION RESOURCES INC":[2,1],"SEATTLE LUXURY HOMES":[2,2],"SEATTLE LUXURY HOMES, LLC":[2,2],"SEATTLE PARKS DEPT":[2,1],"SEATTLE SCHOOL DISTRICT (A&S)":[6,3],"SELLEN CONSTRUCTION":[20,5],"SELLEN CONSTRUCTION CO INC":[4,1],"SELLEN CONSTRUCTION COMPANY":[3,1],"SHIREY HOME PRO":[2,0],"SIDE BY SIDE VENTURES DBA ROCK SOLID CONSTRUCTION":[2,2],"SIERRA CONSTRUCTION":[2,0],"SIERRA CONSTRUCTION COMPANY, INC.":[9,5],"SILVERTECH LLC":[5,2],"SKANSKA":[8,2],"SKANSKA USA":[2,1],"SKANSKA USA BUILDING INC":[4,3],"SKYWAY GENERAL CONTRACTOR":[3,3],"SMART BUILD LLC":[2,2],"SODO BUILDERS LLC":[2,0],"SOUND SEISMIC":[2,0],"SOUTHCREEK CONSTRUCTION LLC":[2,1],"STACY AND WITBECK, KIEWIT, HOFFMAN A JV":[7,6],"STATEWIDE RESTORATION":[2,2],"STATEWIDE RESTORATION INC":[2,1],"STILLWATER MARINE CONSTRUCTION":[3,1],"STS CONSTRUCTION":[6,4],"STS CONSTRUCTION SERVICES":[3,2],"STS REMODELING CORP LLC":[4,3],"SUMMIT DEVELOPMENT LLC":[3,3],"SUSAN HORI":[3,3],"SWINERTON":[2,0],"SWINERTON BUILDERS":[10,5],"TATLEY-GRUND INC":[2,1],"TEODOR TOFOLEANU":[2,2],"TERRAFIRMA FOUNDATION SYSTEMS":[4,1],"TERRY N. BUCHANAN":[2,1],"THE MCKINNEY GROUP INC.":[2,1],"THOMAS GROUP LLC":[2,2],"THOMAS JAMES HOMES":[3,3],"TJH RE PROPERTIES LV LLC":[14,9],"TM NEW HOMES":[2,0],"TM NEW HOMES LLC":[2,1],"TOTH CONSTRUCTION INC":[2,0],"TOUCHSTONE BUILDERS INC":[2,1],"TREND DEVELOPMENT & DESIGN":[4,4],"TRIPLE POINT LLC":[2,2],"TRUE BUILT HOME":[2,2],"TRUE COMPASS LLC":[2,0],"TRUE NORTH LLC":[2,0],"TRUE SCAPE DESIGN":[6,3],"TSG REMODELING LLC":[2,2],"TURIN, LLC":[2,1],"TURNER CONSTRUCTION":[6,2],"TURNER CONSTRUCTION COMPANY":[4,2],"TYLER PUDISTS":[2,2],"UNIMARK CONSTRUCTION":[2,0],"UNIMARK CONSTRUCTION GROUP LLC":[2,0],"UNIMARK CONSTRUCTION LLC":[2,1],"UNISPACE":[2,1],"VENTURE GENERAL CONTRACTING LLC":[5,3],"W. G. CLARK CONSTRUCTION":[12,10],"WALSH CONSTRUCTION":[4,4],"WALSH CONSTRUCTION CO":[4,4],"WALSH CONSTRUCTION CO.":[2,2],"WATERFRONT CONSTRUCTION":[2,1],"WATERFRONT CONSTRUCTION INC":[3,0],"WATERS & WOOD INCORPORATED":[2,0],"WEITZEL CONSTRUCTION":[2,1],"WESTERN PROPERTIES DBA EDWARDS CONSTRUCTION GROUP":[4,1],"WESTWOOD CONSTRUCTION LLC":[2,2],"WG CLARK":[2,1],"WG CLARK CONSTRUCTION":[2,2],"WHITE'S INVESTMENTS LLC":[2,2],"WILCOX CONSTRUCTION":[7,2],"WILCOX CONSTRUCTION, INC.":[3,1],"WINFIELD HOMES LLC":[5,4],"WOODCRAFTERS CONSTRUCTION LLC":[5,4],"WOODMAN CONSTRUCTION INC":[2,0],"WYGAL BUILDERS LLC":[3,1],"ZACK HILL":[2,1],"ZENISCO INC":[2,1]},"mup_regex":"^\\d{6,7}-LU$"},"tests":[{"draft":{"PermitClass":"Industrial","PermitTypeDesc":"Addition/Alteration","HousingCategory":"","Zoning":"","DwellingUnitType":"","OriginalZip":"98105","EstProjectCost":40292.0,"HousingUnitsAdded":0.0,"HousingUnitsRemoved":0.0,"RelatedMup":"","StandardPlan":"no","ContractorCompanyName":""},"p":0.212424},{"draft":{"PermitClass":"Commercial","PermitTypeDesc":"Temporary","HousingCategory":"","Zoning":"","DwellingUnitType":"","OriginalZip":"98134","EstProjectCost":350000.0,"HousingUnitsAdded":"","HousingUnitsRemoved":"","RelatedMup":"","StandardPlan":"no","ContractorCompanyName":""},"p":0.201732},{"draft":{"PermitClass":"Single Family/Duplex","PermitTypeDesc":"Addition/Alteration","HousingCategory":"Single-Family Add/Alt","Zoning":"","DwellingUnitType":"","OriginalZip":"98115","EstProjectCost":"","HousingUnitsAdded":0.0,"HousingUnitsRemoved":0.0,"RelatedMup":"","StandardPlan":"no","ContractorCompanyName":""},"p":0.565063},{"draft":{"PermitClass":"Single Family/Duplex","PermitTypeDesc":"Addition/Alteration","HousingCategory":"Single-Family Add/Alt","Zoning":"","DwellingUnitType":"","OriginalZip":"98118","EstProjectCost":2000.0,"HousingUnitsAdded":0.0,"HousingUnitsRemoved":0.0,"RelatedMup":"","StandardPlan":"no","ContractorCompanyName":""},"p":0.301474},{"draft":{"PermitClass":"Multifamily","PermitTypeDesc":"Addition/Alteration","HousingCategory":"Multifamily - Other","Zoning":"NC3","DwellingUnitType":"Apartment","OriginalZip":"98103","EstProjectCost":480000.0,"HousingUnitsAdded":3.0,"HousingUnitsRemoved":0.0,"RelatedMup":"","StandardPlan":"no","ContractorCompanyName":""},"p":0.733865}]};
+const SAMPLES = [{"PermitNum":"7102923-CN","PermitClass":"Single Family/Duplex","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"New","Description":"Construct new two-family dwelling per plan. (Establish use as housing for two attached dwelling units and one detached dwelling unit per land use code. Construct new one- and two-family dwellings per plan. Review and processing for two records under 7102923-CN)","HousingUnitsRemoved":0,"HousingUnitsAdded":2,"EstProjectCost":728733,"AppliedDate":"2025-12-03","StatusCurrent":"Issued","RelatedMup":"3043276-LU","OriginalAddress1":"5801 GREENWOOD AVE N","OriginalZip":"98103","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":3,"PlanReviewCompleteDate":"2026-06-15"},{"PermitNum":"7111998-CN","PermitClass":"Multifamily","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"New","Description":"Establish use as townhouse per land use code. Construct townhouse building per plan","HousingUnitsRemoved":0,"HousingUnitsAdded":3,"EstProjectCost":1362430,"AppliedDate":"2026-01-10","StatusCurrent":"Ready for Issuance","RelatedMup":"3013981-LU","OriginalAddress1":"6515 23RD AVE SW","OriginalZip":"98106","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":4,"PlanReviewCompleteDate":"2026-10-16"},{"PermitNum":"7125356-CN","PermitClass":"Single Family/Duplex","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"Addition/Alteration","Description":"Construct substantial alterations and additions for one-family dwelling per plan.","HousingUnitsRemoved":0,"HousingUnitsAdded":0,"EstProjectCost":627289,"AppliedDate":"2026-02-07","StatusCurrent":"Issued","RelatedMup":"","OriginalAddress1":"10004 MARY AVE NW","OriginalZip":"98177","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"Single-Family Add/Alt","NumberReviewCycles":4,"PlanReviewCompleteDate":"2026-11-24"},{"PermitNum":"7114686-CN","PermitClass":"Single Family/Duplex","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"Addition/Alteration","Description":"Construct addition and alterations to one-family dwelling per plans. Includes removal of detached garage.","HousingUnitsRemoved":0,"HousingUnitsAdded":0,"EstProjectCost":136327,"AppliedDate":"2026-01-28","StatusCurrent":"Issued","RelatedMup":"","OriginalAddress1":"7344 44TH AVE SW","OriginalZip":"98136","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"Single-Family Add/Alt","NumberReviewCycles":2,"PlanReviewCompleteDate":"2026-06-17"},{"PermitNum":"7161235-BK","PermitClass":"Commercial","PermitClassMapped":"Non-Residential","PermitTypeMapped":"Building","PermitTypeDesc":"Tenant Improvment","Description":"Construct blanket permit tenant improvements to PSOMAS on the fourth floor of existing commercial building per plan.","HousingUnitsRemoved":"","HousingUnitsAdded":"","EstProjectCost":650000,"AppliedDate":"2026-09-04","StatusCurrent":"Issued","RelatedMup":"","OriginalAddress1":"3131 ELLIOTT AVE","OriginalZip":"98121","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":1,"PlanReviewCompleteDate":"2026-09-15"},{"PermitNum":"7121985-CN","PermitClass":"Commercial","PermitClassMapped":"Non-Residential","PermitTypeMapped":"Building","PermitTypeDesc":"Change of Use Only - No Construction","Description":"Establish use as restaurant per land use code [Legalize permanent location for a food truck at existing parking lot. NO CONSTRUCTION]","HousingUnitsRemoved":0,"HousingUnitsAdded":0,"EstProjectCost":1,"AppliedDate":"2026-01-05","StatusCurrent":"Issued","RelatedMup":"","OriginalAddress1":"1250 S CLOVERDALE ST","OriginalZip":"98108","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":1,"PlanReviewCompleteDate":"2026-01-27"},{"PermitNum":"7158741-CN","PermitClass":"Commercial","PermitClassMapped":"Non-Residential","PermitTypeMapped":"Building","PermitTypeDesc":"Temporary","Description":"Erect temporary stage and field seating for concert (Karol G) on August 26 2026 per plan. All stage components are provided by stage company and assembled by professional crew. Owner responsible for structural integrity of structure","HousingUnitsRemoved":0,"HousingUnitsAdded":0,"EstProjectCost":500000,"AppliedDate":"2026-08-19","StatusCurrent":"Completed","RelatedMup":"","OriginalAddress1":"800 OCCIDENTAL AVE S","OriginalZip":"98134","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":3,"PlanReviewCompleteDate":"2026-08-25"},{"PermitNum":"7113334-DM","PermitClass":"Multifamily","PermitClassMapped":"Residential","PermitTypeMapped":"Demolition","PermitTypeDesc":"Demolition","Description":"Demolish existing multifamily building (Building 25) per plan. Drainage review completed under permit 7113310-DM.","HousingUnitsRemoved":0,"HousingUnitsAdded":0,"EstProjectCost":24102600,"AppliedDate":"2026-02-20","StatusCurrent":"Issued","RelatedMup":"3038227-LU","OriginalAddress1":"126 NE NORTHGATE WAY","OriginalZip":"98125","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":1,"PlanReviewCompleteDate":"2026-03-20"},{"PermitNum":"7100978-CN","PermitClass":"Multifamily","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"New","Description":"Construct NORTH two-family dwelling (Duplex 1) per plan. (Establish use as townhouses per land use code.) Construct (2) two-family dwellings per plan. Review and processing for (2) records under 7100978-CN.)","HousingUnitsRemoved":0,"HousingUnitsAdded":2,"EstProjectCost":621158,"AppliedDate":"2025-12-31","StatusCurrent":"Issued","RelatedMup":"","OriginalAddress1":"125 A N 74TH ST","OriginalZip":"98103","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":3,"PlanReviewCompleteDate":"2026-06-18"},{"PermitNum":"7117126-CN","PermitClass":"Single Family/Duplex","PermitClassMapped":"Residential","PermitTypeMapped":"Building","PermitTypeDesc":"New","Description":"Construct WEST two-family dwelling per plan. [Establish use as housing for four attached dwelling units per land use code. Construct as (2) two-family dwellings with review and processing for two records under 717126-CN].","HousingUnitsRemoved":"","HousingUnitsAdded":"","EstProjectCost":796776,"AppliedDate":"2026-09-22","StatusCurrent":"Reviews In Process","RelatedMup":"3043654-LU","OriginalAddress1":"4113 A 50TH AVE S","OriginalZip":"98118","ContractorCompanyName":"","Zoning":"","DwellingUnitType":"","StandardPlan":"","HousingCategory":"","NumberReviewCycles":1,"PlanReviewCompleteDate":""}];
+const HOLDOUT = {"auc": 0.739, "n": 2520, "after": "2025-12-01"};
+
+let M = MODEL_DEFAULT;
+let loaded = null;       // the record most recently loaded (with outcome fields)
+let dirty = false;
+
+const FIELDS = [
+  { group: "Project", k: "PermitNum", label: "Permit number", type: "text", mono: true },
+  { group: "Project", k: "OriginalAddress1", label: "Site address", type: "text" },
+  { group: "Project", k: "OriginalZip", label: "ZIP code", type: "text", list: "originalzip", mono: true },
+  { group: "Project", k: "EstProjectCost", label: "Estimated project value ($)", type: "number" },
+  { group: "Project", k: "Description", label: "Description of work", type: "textarea", wide: true },
+  { group: "Classification", k: "PermitClass", label: "Permit class", type: "text", list: "permitclass" },
+  { group: "Classification", k: "PermitTypeDesc", label: "Permit type", type: "text", list: "permittypedesc" },
+  { group: "Classification", k: "HousingCategory", label: "Housing category", type: "text", list: "housingcategory" },
+  { group: "Classification", k: "Zoning", label: "Zoning", type: "text", list: "zoning", mono: true },
+  { group: "Housing", k: "HousingUnitsAdded", label: "Housing units added", type: "number" },
+  { group: "Housing", k: "HousingUnitsRemoved", label: "Housing units removed", type: "number" },
+  { group: "Housing", k: "DwellingUnitType", label: "Dwelling unit type", type: "text", list: "dwellingunittype", wide: true },
+  { group: "Housing", k: "StandardPlan", label: "Uses a pre-approved DADU plan", type: "select", options: ["", "Yes", "No"] },
+  { group: "Related records", k: "RelatedMup", label: "Related land use permit", type: "text", mono: true },
+  { group: "Related records", k: "ContractorCompanyName", label: "Contractor company", type: "text", list: "contractors", wide: true },
+];
+const LABEL = Object.fromEntries(FIELDS.map(f => [f.k, f.label]));
+const clean = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const ALIASES = { zip: "OriginalZip", zipcode: "OriginalZip", address: "OriginalAddress1", siteaddress: "OriginalAddress1",
+  contractor: "ContractorCompanyName", cost: "EstProjectCost", estimatedcost: "EstProjectCost", projectvalue: "EstProjectCost",
+  permitnumber: "PermitNum", type: "PermitTypeDesc", permittype: "PermitTypeDesc", class: "PermitClass" };
+const EXTRA = ["NumberReviewCycles", "PlanReviewCompleteDate", "StatusCurrent", "AppliedDate", "PermitClassMapped", "PermitTypeMapped"];
+const KEYMAP = {};
+for (const f of FIELDS) KEYMAP[clean(f.k)] = f.k;
+for (const k of EXTRA) KEYMAP[clean(k)] = k;
+Object.assign(KEYMAP, ALIASES);
+
+const SEATTLE_ZIPS = new Set("98101 98102 98103 98104 98105 98106 98107 98108 98109 98112 98115 98116 98117 98118 98119 98121 98122 98125 98126 98133 98134 98136 98144 98146 98154 98164 98168 98174 98177 98178 98195 98199".split(" "));
+const RESIDENTIAL = ["single family/duplex", "multifamily"];
+const RES_HOUSING_CATS = ["single-family add/alt", "middle housing", "large multifamily", "multifamily - large", "multifamily - other", "pre-approved dadu plans"];
+const ZONE_RENAMES = { "SF 5000": "NR3", "SF 7200": "NR2", "SF 9600": "NR1", "L-1": "LR1", "L-2": "LR2", "L-3": "LR3" };
+const ZONE_PREFIX = /^(NR[123]|SF ?\d{4}|RSL|LR[123]|L-?[1-4]|LDT|MR|HR|NC[123]|C[12]|SM|DMC|DMR|DOC[12]|DRC|DH[12]|PSM|IDM|IDR|IB|IG[12]|IC|MIO|MPC|UI|UU?|PMM|RC|NG|ML|II|UH|UG)/i;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = v => "$" + Math.round(v).toLocaleString("en-US");
+const pctf = v => Math.round(v * 100) + "%";
+
+/* ---------- form ---------- */
+function buildForm() {
+  const host = $("fields");
+  host.innerHTML = "";
+  const groups = [...new Set(FIELDS.map(f => f.group))];
+  for (const g of groups) {
+    const fs = document.createElement("fieldset");
+    fs.setAttribute("aria-label", g);
+    fs.innerHTML = `<p class="grp">${esc(g)}</p>`;
+    for (const f of FIELDS.filter(x => x.group === g)) {
+      const w = document.createElement("div");
+      w.className = "f" + (f.wide ? " wide" : "");
+      w.dataset.field = f.k;
+      const id = "fld_" + f.k;
+      let ctl;
+      if (f.type === "textarea") ctl = `<textarea id="${id}" name="${f.k}" rows="3"></textarea>`;
+      else if (f.type === "select") ctl = `<select id="${id}" name="${f.k}">${f.options.map(o => `<option value="${o}">${o || "Not stated"}</option>`).join("")}</select>`;
+      else ctl = `<input id="${id}" name="${f.k}" type="${f.type === "number" ? "text" : "text"}" ${f.type === "number" ? 'inputmode="decimal"' : ""} ${f.list ? `list="dl_${f.list}"` : ""} ${f.mono ? 'class="mono"' : ""}>`;
+      w.innerHTML = `<label for="${id}">${esc(f.label)}<span class="code">${f.k}</span></label>${ctl}<div class="note" hidden></div>`;
+      fs.appendChild(w);
+    }
+    host.appendChild(fs);
+  }
+  host.addEventListener("input", () => { dirty = !!loaded; run(); });
+}
+function buildLists() {
+  document.querySelectorAll("datalist").forEach(d => d.remove());
+  const vals = M.reference.values;
+  const mk = (name, entries) => {
+    const dl = document.createElement("datalist");
+    dl.id = "dl_" + name;
+    dl.innerHTML = entries.map(([v, lab]) => `<option value="${esc(v)}"${lab ? ` label="${esc(lab)}"` : ""}></option>`).join("");
+    document.body.appendChild(dl);
+  };
+  for (const c of ["permitclass", "permittypedesc", "housingcategory", "zoning", "dwellingunittype", "originalzip"]) {
+    mk(c, Object.entries(vals[c] || {}).map(([v, r]) => [v, `${pctf(r.rate)} repeat · ${r.n.toLocaleString()} permits`]));
+  }
+  mk("contractors", Object.keys(M.reference.contractors || {}).sort().map(n => [n, ""]));
+}
+function getDraft() {
+  const d = {};
+  for (const f of FIELDS) d[f.k] = $("fld_" + f.k).value.trim();
+  return d;
+}
+function setDraft(rec) {
+  for (const f of FIELDS) {
+    let v = rec[f.k] ?? "";
+    if (f.k === "StandardPlan") v = normYesNo(v);
+    if (f.k === "OriginalZip" && v !== "") v = String(v).replace(/\.0+$/, "");
+    $("fld_" + f.k).value = v;
+  }
+}
+function normYesNo(v) {
+  const s = String(v ?? "").trim().toLowerCase();
+  if (["yes", "y", "true", "1", "1.0"].includes(s)) return "Yes";
+  if (["no", "n", "false", "0", "0.0"].includes(s)) return "No";
+  return "";
+}
+/* Placeholder values the city's data uses for "none". pandas reads exactly these as missing when the
+   notebook trains the model, so the page has to treat them as blank too, or it scores them as unknown values. */
+const NA_TOKENS = new Set(["", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan", "1.#IND", "1.#QNAN",
+  "<NA>", "N/A", "NA", "NULL", "NaN", "None", "n/a", "nan", "null"]);
+const blankNA = v => { const s = String(v ?? "").trim(); return NA_TOKENS.has(s) ? "" : s; };
+function normalizeRecord(raw) {
+  const out = {};
+  for (const [k, v] of Object.entries(raw)) {
+    const key = KEYMAP[clean(k)];
+    if (!key) continue;
+    let val = v == null ? "" : (typeof v === "object" ? "" : blankNA(v));
+    if (/date$/i.test(key) && val) val = val.slice(0, 10);
+    out[key] = val;
+  }
+  return out;
+}
+
+/* ---------- model ---------- */
+const num = v => { if (v === "" || v == null) return NaN; const n = Number(String(v).replace(/[$,\s]/g, "")); return Number.isFinite(n) ? n : NaN; };
+function cleanZoning(z) {
+  const parts = String(z || "").split(",").map(t => t.trim()).filter(t => t && t.toUpperCase() !== "UNKNOWN");
+  return [...new Set(parts)].join(", ");
+}
+function features(d) {
+  const m = M.model;
+  let cost = num(d.EstProjectCost);
+  cost = (!Number.isFinite(cost) || cost <= 0) ? NaN : Math.min(cost, m.cost_cap);
+  const name = String(d.ContractorCompanyName || "").toUpperCase().trim();
+  const [n, corr] = (M.reference.contractors || {})[name] || [0, 0];
+  const f = {
+    log_cost: Number.isFinite(cost) ? Math.log10(cost + 1) : NaN,
+    cost_missing: Number.isFinite(cost) ? 0 : 1,
+    housingunitsadded: num(d.HousingUnitsAdded),
+    housingunitsremoved: num(d.HousingUnitsRemoved),
+    has_related_landuse: String(d.RelatedMup || "").trim() ? 1 : 0,
+    has_contractor: name ? 1 : 0,
+    log_contractor_prior: Math.log1p(n),
+    contractor_prior_corr_rate: (corr + m.smooth_k * m.city_rate_end) / (n + m.smooth_k),
+    standard_dadu_plan: normYesNo(d.StandardPlan) === "Yes" ? 1 : 0,
+    permitclass: blankNA(d.PermitClass),
+    permittypedesc: blankNA(d.PermitTypeDesc),
+    housingcategory: blankNA(d.HousingCategory),
+    zoning: cleanZoning(blankNA(d.Zoning)),
+    dwellingunittype: blankNA(d.DwellingUnitType),
+    originalzip: blankNA(d.OriginalZip).slice(0, 5),
+    _contractorHistory: n,
+  };
+  return f;
+}
+const sigmoid = z => 1 / (1 + Math.exp(-z));
+// v2: Platt recalibration from the notebook (section 16). Older model files without it score as before.
+const calP = z => { const c = (M.model && M.model.calibration) || { a: 0, b: 1 }; return sigmoid(c.a + c.b * z); };
+function score(d) {
+  const m = M.model, f = features(d);
+  let z = m.intercept;
+  const parts = [];
+  for (const [c, st] of Object.entries(m.numeric)) {
+    const x = Number.isFinite(f[c]) ? f[c] : st.median;
+    const t = st.coef * (x - st.mean) / st.std;
+    z += t;
+    parts.push({ key: c, kind: "num", contrib: t });
+  }
+  for (const [c, info] of Object.entries(m.categorical)) {
+    const v = f[c];
+    const match = Object.keys(info.levels).find(k => k !== "Other" && k !== "Unknown" && k.toLowerCase() === v.toLowerCase());
+    const lvl = match || (v === "" ? "Unknown" : "Other");
+    z += info.levels[lvl];
+    parts.push({ key: c, kind: "cat", level: lvl, value: v, contrib: info.levels[lvl] - info.baseline });
+  }
+  return { p: calP(z), z, parts, f };
+}
+function selfTest() {
+  const tests = M.tests || [];
+  let ok = 0;
+  for (const t of tests) if (Math.abs(score(t.draft).p - t.p) < 1e-5) ok++;
+  const el = $("selftest");
+  if (!tests.length) { el.textContent = "Model file has no test cases."; el.className = "selftest"; return true; }
+  el.textContent = ok === tests.length ? `✓ Scores match the notebook on ${ok}/${tests.length} test applications` : `✗ Only ${ok}/${tests.length} test applications match the notebook. This model file may be damaged.`;
+  el.className = "selftest " + (ok === tests.length ? "ok" : "bad");
+  return ok === tests.length;
+}
+function percentileOf(p) {
+  const q = M.meta.score_percentiles;
+  if (p <= q[0]) return 0;
+  for (let i = 1; i < q.length; i++) if (p <= q[i]) return ((i - 1) + (p - q[i - 1]) / Math.max(q[i] - q[i - 1], 1e-9)) * (100 / (q.length - 1));
+  return 100;
+}
+function band(p) {
+  if (p < 0.35) return ["low", "Low"];
+  if (p < 0.55) return ["mod", "Moderate"];
+  if (p < 0.75) return ["elev", "Elevated"];
+  return ["high", "High"];
+}
+
+/* ---------- checks ---------- */
+function lev(a, b) {
+  a = a.toLowerCase(); b = b.toLowerCase();
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length];
+}
+function known(col, v) {
+  const vals = Object.keys(M.reference.values[col] || {});
+  const hit = vals.find(x => x.toLowerCase() === v.toLowerCase());
+  if (hit) return { hit };
+  let best = null, bd = 99;
+  for (const x of vals) { const d = lev(v, x); if (d < bd) { bd = d; best = x; } }
+  const close = vals.find(x => clean(x) === clean(v)) || (bd <= Math.max(2, Math.floor(v.length / 4)) ? best : null);
+  return { hit: null, suggest: close };
+}
+function canon(col, v) { if (!v) return v; const k = known(col, v); return k.hit || k.suggest || v; }
+
+function check(d) {
+  const I = [];
+  const add = (sev, fields, title, detail) => I.push({ sev, fields: [].concat(fields), title, detail });
+  const pc = canon("permitclass", d.PermitClass), pt = canon("permittypedesc", d.PermitTypeDesc);
+  const pcl = pc.toLowerCase(), ptl = pt.toLowerCase();
+  const hc = canon("housingcategory", d.HousingCategory), hcl = hc.toLowerCase();
+  const dut = d.DwellingUnitType.toLowerCase();
+  const isRes = RESIDENTIAL.includes(pcl);
+  const isNew = ptl === "new";
+  const cost = num(d.EstProjectCost);
+  const ua = num(d.HousingUnitsAdded), ur = num(d.HousingUnitsRemoved);
+  const desc = d.Description.toLowerCase();
+
+  // Required fields
+  if (!d.PermitClass) add("error", "PermitClass", "Permit class is blank", "Choose the class that matches the building's use, such as Single Family/Duplex, Multifamily or Commercial. It sets which review teams see the application.");
+  if (!d.PermitTypeDesc) add("error", "PermitTypeDesc", "Permit type is blank", "State whether this is New construction, an Addition/Alteration, Demolition, a Tenant Improvement and so on.");
+  if (d.EstProjectCost === "") add("error", "EstProjectCost", "Estimated project value is blank", "SDCI bases permit fees on the project value. A missing value holds up intake.");
+  else if (!Number.isFinite(cost)) add("error", "EstProjectCost", "Project value is not a number", `"${d.EstProjectCost}" can't be read as a dollar amount. Enter digits only, such as 125000.`);
+  else if (cost <= 0) add("error", "EstProjectCost", "Project value must be more than $0", "Enter the full construction value, including labor and materials.");
+  if (!d.OriginalZip) add("error", "OriginalZip", "ZIP code is blank", "Enter the 5-digit ZIP code of the site.");
+  else if (!/^\d{5}(-\d{4})?$/.test(d.OriginalZip)) add("error", "OriginalZip", "ZIP code isn't in a valid format", `"${d.OriginalZip}" should be five digits, such as 98103.`);
+  else if (!SEATTLE_ZIPS.has(d.OriginalZip.slice(0, 5))) add("error", "OriginalZip", "ZIP code is outside Seattle", `${d.OriginalZip.slice(0, 5)} isn't a Seattle ZIP code. SDCI only permits work inside city limits; check the site address.`);
+  if (!d.OriginalAddress1) add("warning", "OriginalAddress1", "Site address is blank", "Reviewers need the street address to pull zoning, parcel and critical-area maps.");
+  if (!d.Description) add("warning", "Description", "Description of work is blank", "A clear scope (what is built, demolished or changed, and the use) is the first thing a reviewer reads.");
+  else if (d.Description.length < 25) add("info", "Description", "Description of work is very short", "Short scopes often get a request for clarification. Name the structure, the work and the use.");
+
+  if (isRes && isNew) {
+    if (d.HousingUnitsAdded === "") add("error", "HousingUnitsAdded", "Housing units added is blank", "New residential construction must state how many dwelling units it creates.");
+    else if (ua === 0) add("error", "HousingUnitsAdded", "New residential building adds 0 units", "New construction in a residential class should add at least one dwelling unit. Check the permit class or the unit count.");
+    if (!d.DwellingUnitType) add("warning", "DwellingUnitType", "Dwelling unit type is blank", "State the unit type (detached single-family, townhouse, ADU, apartment...). Housing reviewers check it against the zone's allowed uses. (The city's open data stopped publishing this for permits filed after mid-2025.)");
+    if (!d.HousingCategory) add("info", "HousingCategory", "Housing category is blank", "SDCI often fills this in at intake, but stating it (for example Middle Housing) helps route the review.");
+  }
+  if (!d.Zoning && (isRes || isNew)) add(isNew ? "warning" : "info", "Zoning", "Zoning is blank", "Look up the zone on the Seattle zoning map (SDCI GIS). Zoning reviewers check setbacks, height and density against it. (The city's open data stopped publishing zoning for permits filed after mid-2025, so look-ups of newer permits always leave this blank.)");
+
+  // Numbers
+  for (const [k, v, raw] of [["HousingUnitsAdded", ua, d.HousingUnitsAdded], ["HousingUnitsRemoved", ur, d.HousingUnitsRemoved]]) {
+    if (raw === "") continue;
+    if (!Number.isFinite(v)) add("error", k, `${LABEL[k]} is not a number`, `"${raw}" can't be read as a count.`);
+    else if (v < 0) add("error", k, `${LABEL[k]} is negative`, "Enter a count of 0 or more.");
+    else if (!Number.isInteger(v)) add("error", k, `${LABEL[k]} isn't a whole number`, "Dwelling units are counted in whole numbers.");
+  }
+
+  // Contradictions
+  if (ptl === "demolition" && ua > 0) add("error", ["PermitTypeDesc", "HousingUnitsAdded"], "A demolition permit can't add housing units", `This is a demolition but it lists ${ua} unit(s) added. New units belong on a separate construction permit; units being torn down go under Housing units removed.`);
+  if (ptl.startsWith("tenant improv") && isRes) add("warning", ["PermitTypeDesc", "PermitClass"], "Tenant improvement on a residential class", `Tenant improvements are for commercial spaces. For work on a ${pc} building, use Addition/Alteration.`);
+  if (hcl === "commercial add/alt" && isRes) add("error", ["HousingCategory", "PermitClass"], "Housing category contradicts the permit class", `"Commercial Add/Alt" doesn't fit a ${pc} permit.`);
+  if (RES_HOUSING_CATS.includes(hcl) && ["commercial", "industrial", "institutional"].includes(pcl)) add("error", ["HousingCategory", "PermitClass"], "Housing category contradicts the permit class", `"${hc}" is a residential category but the permit class is ${pc}. If the building contains housing, check whether the class should be Multifamily.`);
+  if (hcl === "single-family add/alt" && isNew) add("warning", ["HousingCategory", "PermitTypeDesc"], "Add/Alt housing category on new construction", "New dwellings usually fall under Middle Housing or a multifamily category, not Single-Family Add/Alt.");
+  const sp = normYesNo(d.StandardPlan);
+  if (sp === "Yes" && d.DwellingUnitType && !dut.includes("accessory dwelling detached")) add("error", ["StandardPlan", "DwellingUnitType"], "Pre-approved DADU plan without a detached ADU", "Seattle's pre-approved plans are for detached accessory dwelling units (DADUs). The dwelling unit type should include Accessory Dwelling Detached.");
+  if (sp === "Yes" && d.HousingCategory && hcl !== "pre-approved dadu plans") add("warning", ["StandardPlan", "HousingCategory"], "Pre-approved plan but a different housing category", 'Projects using a pre-approved DADU plan are categorized as "Pre-Approved DADU Plans".');
+  if (hcl === "pre-approved dadu plans" && sp !== "Yes") add("warning", ["HousingCategory", "StandardPlan"], "Pre-approved DADU category but no plan selected", "Confirm which pre-approved plan is being used, or change the housing category.");
+  const ur99 = (M.reference.units_ranges[pc] || {}).p99;
+  if (pcl === "single family/duplex" && ua > Math.max(ur99 || 6, 6)) add("warning", ["HousingUnitsAdded", "PermitClass"], `${ua} units is unusual for Single Family/Duplex`, `In SDCI's records, 99% of Single Family/Duplex permits add ${ur99 ?? 6} units or fewer. A project this size is usually classed as Multifamily.`);
+  if (pcl === "multifamily" && /^detached single-family$/.test(dut)) add("warning", ["PermitClass", "DwellingUnitType"], "Multifamily class with only a detached house", "A single detached house is normally a Single Family/Duplex permit.");
+  if (dut.includes("accessory dwelling") && ua === 0 && (isNew || ptl === "addition/alteration")) add("warning", ["DwellingUnitType", "HousingUnitsAdded"], "ADU listed but no units added", "If this project creates an accessory dwelling unit, count it under Housing units added.");
+  if (ptl === "demolition" && d.HousingUnitsRemoved === "" && /dwelling|residence|house|duplex|apartment|townhouse/.test(desc)) add("warning", "HousingUnitsRemoved", "Demolishing housing but units removed is blank", "The description mentions a dwelling being demolished. State how many housing units are removed.");
+
+  // Text vs fields
+  if (desc) {
+    if (/\bdemolish/.test(desc) && ptl !== "demolition" && !(ur > 0) && /dwelling|residence|house|duplex/.test(desc) && !/separate (demolition )?permit|under separate/.test(desc)) add("info", ["Description", "HousingUnitsRemoved"], "Description mentions demolishing a dwelling", "If a housing unit is removed as part of this permit, fill in Housing units removed. If the demolition is on a separate permit, say so in the description.");
+    if (/\b(adu|dadu|aadu|accessory dwelling)\b/.test(desc) && d.DwellingUnitType && !dut.includes("accessory")) add("info", ["Description", "DwellingUnitType"], "Description mentions an ADU that the unit type leaves out", "Add the accessory dwelling unit to the dwelling unit type so housing review sees it.");
+    if (isRes && d.HousingUnitsAdded === "" && /(construct|establish use).*(dwelling|townhouse|rowhouse|apartment|units?)\b/.test(desc) && !isNew) add("info", "HousingUnitsAdded", "Description describes new dwellings but units added is blank", "State how many housing units the project adds.");
+  }
+
+  // Unknown values
+  for (const [k, col] of [["PermitClass", "permitclass"], ["PermitTypeDesc", "permittypedesc"], ["HousingCategory", "housingcategory"], ["DwellingUnitType", "dwellingunittype"]]) {
+    const v = d[k];
+    if (!v) continue;
+    const r = known(col, v);
+    if (!r.hit) add("warning", k, `"${v}" isn't a ${LABEL[k].toLowerCase()} SDCI uses`, r.suggest ? `Did you mean "${r.suggest}"? Values that don't match SDCI's list are scored as "Other".` : `None of the ${Object.keys(M.reference.values[col]).length} values in SDCI's records match. Values that don't match are scored as "Other".`);
+  }
+  if (d.Zoning) {
+    const codes = d.Zoning.split(",").map(s => s.trim()).filter(Boolean);
+    const dup = codes.length !== new Set(codes.map(s => s.toUpperCase())).size;
+    if (dup) add("info", "Zoning", "Zoning repeats the same code", `List each zone once, for example "${[...new Set(codes)].join(", ")}".`);
+    for (const z of new Set(codes)) {
+      const old = Object.keys(ZONE_RENAMES).find(o => o.toLowerCase() === z.toLowerCase());
+      if (old) add("info", "Zoning", `${z} is an old zone name`, `Seattle renamed ${old} to ${ZONE_RENAMES[old]}. Use the zone name shown on the current zoning map.`);
+      else if (z.toUpperCase() === "UNKNOWN") add("warning", "Zoning", "Zoning is listed as UNKNOWN", "Look up the zone on the Seattle zoning map.");
+      else if (!ZONE_PREFIX.test(z)) add("warning", "Zoning", `"${z}" doesn't look like a Seattle zone`, "Seattle zones look like NR3, LR2, MR, NC2-55, C1-65 or SM-SLU. Check the zoning map.");
+    }
+  }
+  if (d.ContractorCompanyName) {
+    const h = (M.reference.contractors || {})[d.ContractorCompanyName.toUpperCase().trim()];
+    if (h) add("info", "ContractorCompanyName", `Contractor found: ${h[0]} past permit${h[0] === 1 ? "" : "s"} reviewed`, `${h[1]} of them needed repeat corrections (${pctf(h[1] / h[0])}). The model blends this with the city average.`);
+  }
+  if (d.RelatedMup && M.reference.mup_regex) {
+    const re = new RegExp(M.reference.mup_regex, "i");
+    if (!re.test(d.RelatedMup.trim())) add("warning", "RelatedMup", "Land use permit number looks wrong", `Related land use permits look like 3038227-LU (6–7 digits, then -LU). "${d.RelatedMup}" doesn't match.`);
+  }
+
+  // Cost range
+  if (Number.isFinite(cost) && cost > 0) {
+    const R = M.reference.cost_ranges;
+    const key = R[`${pc}|${pt}`] ? `${pc}|${pt}` : (R[`${pc}|`] ? `${pc}|` : "_all");
+    const r = R[key];
+    const scope = key === "_all" ? "all permits" : key.endsWith("|") ? `${pc} permits` : `${pt} permits in the ${pc} class`;
+    const typical = `Typical for ${scope}: ${money(r.p5)}–${money(r.p95)} (median ${money(r.p50)}, ${r.n.toLocaleString()} permits).`;
+    if (ptl.startsWith("change of use") && cost < 1000) { /* no-construction change of use: nominal values are normal */ }
+    else if (cost < r.p1) add("warning", "EstProjectCost", `${money(cost)} is lower than 99% of similar permits`, `${typical} Under-stated values are a common correction item; reviewers check value against the scope.`);
+    else if (cost > r.p99) add("warning", "EstProjectCost", `${money(cost)} is higher than 99% of similar permits`, `${typical} Check for a typo, or whether the work belongs in a different permit type.`);
+    else if (cost < r.p5 || cost > r.p95) add("info", "EstProjectCost", `${money(cost)} is outside the usual range`, typical);
+  }
+  const order = { error: 0, warning: 1, info: 2 };
+  return I.sort((a, b) => order[a.sev] - order[b.sev]);
+}
+
+/* ---------- render ---------- */
+function renderMeter(p) {
+  const q = M.meta.score_percentiles, base = M.meta.recent_rate ?? M.meta.base_rate;
+  const zones = [[0, .35, "--z-low"], [.35, .55, "--z-mod"], [.55, .75, "--z-elev"], [.75, 1, "--z-high"]];
+  $("meter").innerHTML =
+    `<div class="dots">${q.slice(1, -1).map(v => `<i style="left:${(v * 100).toFixed(2)}%"></i>`).join("")}</div>` +
+    `<div class="track">${zones.map(([a, b, c]) => `<span style="width:${(b - a) * 100}%;background:var(${c})"></span>`).join("")}</div>` +
+    `<div class="avg" style="left:${base * 100}%"><span class="avg-l">Seattle avg ${pctf(base)}</span></div>` +
+    `<div class="pin" style="left:${(p * 100).toFixed(2)}%"></div>` +
+    `<span class="ax l" style="left:0">0%</span><span class="ax r" style="left:100%">100%</span>`;
+}
+const DRIVER_NAMES = { permitclass: "Permit class", permittypedesc: "Permit type", housingcategory: "Housing category", zoning: "Zoning",
+  dwellingunittype: "Dwelling unit type", originalzip: "ZIP code", cost: "Project value", housingunitsadded: "Units added",
+  housingunitsremoved: "Units removed", has_related_landuse: "Related land use permit", contractor: "Contractor", standard_dadu_plan: "Pre-approved DADU plan" };
+function renderDrivers(res, d) {
+  const groups = {};
+  for (const part of res.parts) {
+    let g = part.key;
+    if (g === "log_cost" || g === "cost_missing") g = "cost";
+    if (["has_contractor", "log_contractor_prior", "contractor_prior_corr_rate"].includes(g)) g = "contractor";
+    groups[g] = groups[g] || { key: g, contrib: 0, part };
+    groups[g].contrib += part.contrib;
+  }
+  const rows = Object.values(groups).map(g => {
+    const delta = res.p - calP(res.z - g.contrib);
+    let val;
+    switch (g.key) {
+      case "cost": val = Number.isFinite(num(d.EstProjectCost)) && num(d.EstProjectCost) > 0 ? money(num(d.EstProjectCost)) : "not stated"; break;
+      case "contractor": val = d.ContractorCompanyName ? (res.f._contractorHistory ? `${res.f._contractorHistory} past permits` : "no history") : "none listed"; break;
+      case "housingunitsadded": val = d.HousingUnitsAdded || "not stated"; break;
+      case "housingunitsremoved": val = d.HousingUnitsRemoved || "not stated"; break;
+      case "has_related_landuse": val = d.RelatedMup ? "yes" : "none"; break;
+      case "standard_dadu_plan": val = normYesNo(d.StandardPlan) === "Yes" ? "yes" : "no"; break;
+      default: val = g.part.value ? (g.part.level === "Other" ? `${g.part.value} (uncommon)` : g.part.value) : "not stated";
+    }
+    return { name: DRIVER_NAMES[g.key] || g.key, val, delta };
+  }).filter(r => Math.abs(r.delta) >= 0.005).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 8);
+  const max = Math.max(0.15, ...rows.map(r => Math.abs(r.delta)));
+  $("drivers").innerHTML = rows.length ? rows.map(r => {
+    const w = (Math.abs(r.delta) / max * 50).toFixed(1), up = r.delta > 0;
+    return `<div class="drv"><span class="n" title="${esc(r.name)}: ${esc(r.val)}">${esc(r.name)} <em>· ${esc(r.val)}</em></span>` +
+      `<span class="bar"><span class="${up ? "up" : "dn"}" style="width:${w}%"></span></span>` +
+      `<span class="v ${up ? "up" : "dn"}">${up ? "+" : "−"}${Math.round(Math.abs(r.delta) * 100)} pts</span></div>`;
+  }).join("") : `<p class="drv-foot">This application looks like an average one on every field the model uses.</p>`;
+}
+function renderIssues(issues) {
+  document.querySelectorAll(".f").forEach(w => { w.removeAttribute("data-sev"); const n = w.querySelector(".note"); n.hidden = true; n.innerHTML = ""; });
+  const rank = { error: 3, warning: 2, info: 1 };
+  issues.forEach((it, i) => {
+    for (const k of it.fields) {
+      const w = document.querySelector(`.f[data-field="${k}"]`);
+      if (!w) continue;
+      const cur = w.getAttribute("data-sev");
+      if (!cur || rank[it.sev] > rank[cur]) w.setAttribute("data-sev", it.sev);
+      const n = w.querySelector(".note");
+      if (n.hidden) { n.hidden = false; n.innerHTML = `<span class="tag">#${i + 1}</span><span>${esc(it.title)}</span>`; }
+    }
+  });
+  const lab = { error: "Error", warning: "Check", info: "Note" };
+  $("issues").innerHTML = issues.length ? issues.map(it =>
+    `<li class="issue ${it.sev}" data-f="${it.fields[0]}" tabindex="0"><span class="t"><span class="k">${lab[it.sev]}</span>${esc(it.title)}</span><span class="d">${esc(it.detail)}</span></li>`).join("")
+    : `<li class="clean">No problems found in the fields this tool checks.</li>`;
+  const c = s => issues.filter(x => x.sev === s).length;
+  $("nErr").textContent = c("error"); $("nWarn").textContent = c("warning"); $("nInfo").textContent = c("info");
+}
+function renderTeams(d) {
+  const all = M.reference.review_teams || {};
+  const card = $("teamsCard");
+  if (!Object.keys(all).length) { card.hidden = true; return; }
+  const pc = canon("permitclass", d.PermitClass);
+  const key = Object.keys(all).find(k => k !== "_all" && k.toLowerCase() === pc.toLowerCase());
+  const list = all[key || "_all"] || [];
+  if (!list.length) { card.hidden = true; return; }
+  $("teamsSub").textContent = key ? `${key} permits` : "all permits";
+  $("teams").innerHTML = list.map(t => `<div class="team"><span class="n" title="${esc(t.team)}">${esc(t.team)} <em>· ${t.n.toLocaleString()} reviews</em></span><span class="tb"><span style="width:${(t.rate * 100).toFixed(1)}%"></span></span><span class="v">${pctf(t.rate)}</span></div>`).join("");
+  $("teamsFoot").textContent = "Share of first-cycle reviews by each team that asked for corrections, from SDCI's Plan Review records. Teams with fewer than 30 reviews are left out. If your project needs one of these reviews, check its requirements closely before submitting.";
+  card.hidden = false;
+}
+function renderOutcome(p) {
+  const el = $("outcome");
+  if (!loaded) { el.hidden = true; return; }
+  const cyc = num(loaded.NumberReviewCycles);
+  const done = !!loaded.PlanReviewCompleteDate && Number.isFinite(cyc) && cyc >= 1;
+  const edited = dirty ? `<span class="mut">You've edited the application since loading it; the actual result is for the original.</span>` : "";
+  if (done) {
+    const repeat = cyc >= M.meta.min_review_cycles;
+    const predicted = p >= 0.5;
+    const rounds = cyc - 1;
+    el.innerHTML = `<span>Actual result for <b class="mono">${esc(loaded.PermitNum || "this permit")}</b>: <b>${cyc} review cycle${cyc === 1 ? "" : "s"}</b> (${rounds === 0 ? "approved without corrections" : `${rounds} round${rounds === 1 ? "" : "s"} of corrections`}), plan review finished ${esc(loaded.PlanReviewCompleteDate)}.</span>` +
+      `<span class="mut">${repeat ? "It needed repeat corrections." : "It did not need repeat corrections."} ${predicted === repeat ? "The score pointed the right way." : "The score pointed the other way. The model ranks permits well but gets roughly 3 in 10 wrong."}</span>${edited}`;
+  } else {
+    el.innerHTML = `<span><b class="mono">${esc(loaded.PermitNum || "This permit")}</b> has no finished plan review yet${loaded.StatusCurrent ? ` (status: ${esc(loaded.StatusCurrent)})` : ""}, so there is no actual result to compare.</span>${edited}`;
+  }
+  el.hidden = false;
+}
+function run() {
+  const d = getDraft();
+  const res = score(d);
+  const [cls, name] = band(res.p);
+  $("pct").innerHTML = `${Math.round(res.p * 100)}<small>%</small>`;
+  const b = $("band"); b.className = "band " + cls; b.textContent = name;
+  const pr = Math.round(percentileOf(res.p));
+  $("lede").textContent = `Estimated chance SDCI sends this back for corrections two or more times. That is riskier than ${pr}% of the permits SDCI reviewed from ${M.meta.applied_from.slice(0, 4)} to ${M.meta.applied_to.slice(0, 4)}.`;
+  renderMeter(res.p);
+  renderIssues(check(d));
+  renderDrivers(res, d);
+  renderOutcome(res.p);
+  renderTeams(d);
+  renderDocs();
+  $("dirty").textContent = dirty ? "edited" : "";
+}
+function renderAbout() {
+  const m = M.meta;
+  const d = m.median_city_days_by_cycles || {};
+  $("aboutTarget").textContent = `About ${Math.round(m.any_correction_rate * 100)}% of Seattle permits get at least one correction notice, so one round is normal. The score is the chance of needing ${m.min_review_cycles} or more review cycles: the first review plus two or more rounds of corrections. ${Math.round(m.base_rate * 100)}% of past permits did.`;
+  $("aboutDays").textContent = d["1"] ? `Each extra cycle adds weeks. Median days under city review: ${Object.entries(d).map(([k, v]) => `${k} cycle${k === "1" ? "" : "s"}: ${Math.round(v)}`).join(", ")}.` : "";
+  const rows = [
+    ["Method", "Logistic regression on fields the applicant fills in"],
+    ["Trained on", `${m.permits_trained.toLocaleString()} permits, applied ${m.applied_from} to ${m.applied_to}`],
+    [m.auc_set === "test" ? "Test AUC" : "Validation AUC", `${m.validation_auc.toFixed(2)} on ${m.permits_validated.toLocaleString()} held-out permits`],
+  ];
+  if (HOLDOUT && M === MODEL_DEFAULT) rows.push(["Newer permits", `AUC ${HOLDOUT.auc.toFixed(2)} on ${HOLDOUT.n.toLocaleString()} permits applied after ${HOLDOUT.after} with review finished`]);
+  if (M.model.calibration && m.calibrated_on) rows.push(["Calibrated to", `${m.calibrated_on} (repeat rate ${Math.round((m.recent_rate || 0) * 100)}%), because the rate has dropped since earlier years`]);
+  rows.push(["Inputs", "Since mid-2025 the city's open data leaves zoning and dwelling unit type blank, so look-ups of newer permits are scored without them. Fill them in for a sharper score."]);
+  rows.push(["Data", m.source], ["Model built", m.generated]);
+  $("aboutModel").innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+}
+
+/* ---------- loading ---------- */
+function status(msg, err) { const s = $("status"); s.textContent = msg; s.className = "status" + (err ? " err" : ""); }
+function load(rec, how) {
+  if (!/^from .*\.(pdf|docx|txt|md)/i.test(how || "")) DOCS = null;
+  loaded = Object.keys(rec).length ? rec : null; dirty = false;
+  setDraft(rec);
+  $("sheetTitle").textContent = rec.PermitNum ? `Application ${rec.PermitNum}` : "Building permit application";
+  $("sheetSub").textContent = [rec.OriginalAddress1, rec.AppliedDate ? `applied ${rec.AppliedDate}` : "", how].filter(Boolean).join(" · ");
+  document.querySelectorAll(".sample").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pn === rec.PermitNum && how === "sample")));
+  run();
+}
+function renderSamples() {
+  $("samples").innerHTML = SAMPLES.map(s => `<button type="button" class="sample" data-pn="${esc(s.PermitNum)}" aria-pressed="false"><span class="pn">${esc(s.PermitNum)}</span><span class="ty">${esc(s.PermitClass)} · ${esc(s.PermitTypeDesc)}</span><span class="ty">${esc(s.OriginalAddress1)}</span></button>`).join("");
+  $("samples").addEventListener("click", e => {
+    const b = e.target.closest(".sample"); if (!b) return;
+    load(SAMPLES.find(s => s.PermitNum === b.dataset.pn), "sample");
+    status("Loaded a real permit from the city's records. Edit any field to see how the review changes.");
+  });
+}
+async function lookup() {
+  const pn = $("lookup").value.trim().toUpperCase();
+  if (!pn) { status("Enter a permit number, such as 7125356-CN.", true); return; }
+  if (!/^\d{6,7}-[A-Z]{2}$/.test(pn)) { status(`"${pn}" doesn't look like a Seattle permit number. They look like 7125356-CN: 6 or 7 digits, a dash and two letters.`, true); return; }
+  const local = SAMPLES.find(s => s.PermitNum === pn);
+  status(`Looking up ${pn}…`);
+  try {
+    const url = `https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=${encodeURIComponent(pn)}`;
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const rows = await r.json();
+    if (!rows.length) { status(`${pn} isn't in the City of Seattle Building Permits dataset. New applications can take a day or two to appear.`, true); return; }
+    load(normalizeRecord(rows[0]), "from data.seattle.gov");
+    status(`Loaded ${pn} from the city's open data.`);
+  } catch (e) {
+    if (local) { load(local, "sample"); status(`Loaded ${pn} from the samples bundled with this page.`); return; }
+    status(`This page couldn't reach data.seattle.gov (${e.message || "blocked"}). Some hosts block outside requests. Download the permit's row from data.seattle.gov and upload it instead.`, true);
+  }
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.some(x => x.trim() !== "")).map(r => Object.fromEntries(head.map((h, i) => [h.replace(/^﻿/, ""), r[i] ?? ""])));
+}
+async function handleFile(file) {
+  if (!file) return;
+  if (file.size > 50e6) { status("That file is over 50 MB. Export just the permits you want to check.", true); return; }
+  const text = await file.text();
+  let recs = [];
+  try {
+    if (/\.json$/i.test(file.name) || /^\s*[\[{]/.test(text)) { const j = JSON.parse(text); recs = Array.isArray(j) ? j : (Array.isArray(j.data) ? j.data : [j]); }
+    else recs = parseCSV(text);
+  } catch (e) { status(`Couldn't read ${file.name}: ${e.message}. Use a CSV with a header row, or JSON.`, true); return; }
+  recs = recs.map(normalizeRecord).filter(r => Object.keys(r).length);
+  if (!recs.length) { status(`${file.name} has no columns this tool recognizes. Use the city's column names, such as PermitClass, PermitTypeDesc and EstProjectCost.`, true); return; }
+  const pick = $("rowPick");
+  if (recs.length === 1) { pick.hidden = true; load(recs[0], `from ${file.name}`); status(`Loaded ${file.name}.`); return; }
+  const shown = recs.slice(0, 1000);
+  pick.innerHTML = shown.map((r, i) => `<option value="${i}">${esc(r.PermitNum || "Row " + (i + 1))} — ${esc([r.PermitClass, r.PermitTypeDesc, r.OriginalAddress1].filter(Boolean).join(" · "))}</option>`).join("");
+  pick.hidden = false;
+  pick.onchange = () => load(shown[+pick.value], `from ${file.name}`);
+  load(shown[0], `from ${file.name}`);
+  status(`${file.name} has ${recs.length.toLocaleString()} permits${recs.length > 1000 ? " (showing the first 1,000)" : ""}. Pick one from the list.`);
+}
+async function loadModel(file) {
+  try {
+    const j = JSON.parse(await file.text());
+    if (!j.model || !j.meta || !j.reference) throw new Error("missing model, meta or reference sections");
+    const prev = M; M = j;
+    if (!selfTest()) { M = prev; selfTest(); status(`${file.name} failed its built-in test cases, so the previous model is still in use.`, true); return; }
+    buildLists(); renderAbout(); run();
+    status(`Now scoring with ${file.name} (built ${j.meta.generated}).`);
+  } catch (e) { status(`Couldn't load ${file.name}: ${e.message}.`, true); }
+}
+
+
+/* ================================================================
+   v2: read an uploaded application (PDF / Word / text), fill the form,
+   check it against SDCI's screening & submittal checklist and the
+   mistakes SDCI publishes. Everything runs in the browser; files never
+   leave the computer.
+   ================================================================ */
+const LIBS = {
+  pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  pdfWorker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  mammoth: "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",
+};
+const DOC_EXT = /\.(pdf|docx|txt|md)$/i;
+let DOCS = null;   // { files: [{name, pages: [text]}], text, fields: [{k, v, how, file}], hardSurface }
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if ([...document.scripts].some(s => s.src === src)) return res();
+    const s = document.createElement("script");
+    s.src = src; s.onload = () => res(); s.onerror = () => rej(new Error("couldn't load a reader library; check your internet connection"));
+    document.head.appendChild(s);
+  });
+}
+async function readPdf(file) {
+  await loadScript(LIBS.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pages = [], form = {};
+  for (let i = 1; i <= Math.min(doc.numPages, 200); i++) {
+    const page = await doc.getPage(i);
+    const tc = await page.getTextContent();
+    // rebuild lines: items on the same baseline join with spaces, new baseline = new line
+    const items = tc.items.filter(it => "str" in it).map(it => ({ s: it.str, x: it.transform[4], y: Math.round(it.transform[5]), eol: it.hasEOL }));
+    items.sort((a, b) => b.y - a.y || a.x - b.x);
+    let out = "", lastY = null;
+    for (const it of items) {
+      if (lastY !== null && Math.abs(it.y - lastY) > 2) out += "\n"; else if (out && !out.endsWith("\n") && it.s) out += " ";
+      out += it.s; lastY = it.y;
+    }
+    pages.push(out.replace(/[ \t]+/g, " ").replace(/ \n/g, "\n"));
+    for (const a of await page.getAnnotations()) {
+      if (a.fieldName && a.fieldValue != null && String(a.fieldValue).trim() && a.fieldValue !== "Off") form[a.fieldName] = String(a.fieldValue).trim();
+    }
+  }
+  return { pages, form };
+}
+async function readDocx(file) {
+  await loadScript(LIBS.mammoth);
+  const r = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+  return { pages: [r.value], form: {} };
+}
+async function readDoc(file) {
+  if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") return readPdf(file);
+  if (/\.docx$/i.test(file.name)) return readDocx(file);
+  return { pages: [await file.text()], form: {} };
+}
+
+/* ---------- pull application fields out of the text ---------- */
+const ADDR_RE = /(?<![\d,.])\b(\d{2,5}(?:[ \t]?[A-Z]\b)?[ \t]+(?:[NSEW]{1,2}[ \t]+)?(?:(?:\d{1,3}(?:ST|ND|RD|TH)|[A-Z][A-Za-z.']*)[ \t]+){1,3}(?:AVE|AVENUE|ST|STREET|WAY|PL|PLACE|RD|ROAD|DR|DRIVE|BLVD|CT|COURT|LN|LANE|TER|PKWY)\b\.?(?:[ \t]+(?:NE|NW|SE|SW|N|S|E|W)\b)?)/gi;
+const normAddr = a => a.toUpperCase().replace(/\bAVENUE\b/g, "AVE").replace(/\bSTREET\b/g, "ST").replace(/\bPLACE\b/g, "PL").replace(/\bROAD\b/g, "RD")
+  .replace(/\bDRIVE\b/g, "DR").replace(/\bCOURT\b/g, "CT").replace(/\bLANE\b/g, "LN").replace(/[.,]/g, "").replace(/\s+/g, " ").trim();
+function labeled(text, labelRe) {
+  // value after "Label:" (or label then 2+ spaces) on the same line
+  const re = new RegExp("(?:^|\\n)\\s*(?:" + labelRe + ")\\s*(?::|-|–|\\s{2,})\\s*([^\\n]+)", "i");
+  const m = text.match(re);
+  return m ? m[1].replace(/\s+/g, " ").trim() : "";
+}
+function inferType(t) {
+  const s = t.toLowerCase();
+  if (/tenant improvement/.test(s)) return "Tenant Improvment";       // the city's own spelling
+  if (/change of use|establish use/.test(s) && !/construct/.test(s)) return "Change of Use Only - No Construction";
+  if (/demolish|demolition/.test(s) && !/construct/.test(s)) return "Demolition";
+  if (/temporary/.test(s)) return "Temporary";
+  if (/construct (?:a )?new|new (?:construction|building|single|detached|accessory|townhouse|rowhouse|apartment|dwelling)|build (?:a )?new/.test(s)) return "New";
+  if (/\bproposed (?:dadu|adu|aadu|building|residence|townhouses?|rowhouses?|dwelling)|\(n\) (?:dadu|adu|building|residence)/.test(s)) return "New";
+  if (/addition|alteration|remodel|renovat/.test(s)) return "Addition/Alteration";
+  return "";
+}
+function inferClass(t) {
+  const s = t.toLowerCase();
+  if (/apartment|multifamily|multi-family|mixed[- ]use|townhouses|rowhouses/.test(s)) return "Multifamily";
+  if (/single[- ]family|duplex|accessory dwelling|\bdadu\b|\baadu\b|\badu\b|cottage/.test(s)) return "Single Family/Duplex";
+  if (/tenant improvement|restaurant|retail|office|commercial/.test(s)) return "Commercial";
+  if (/school|church|hospital|institutional/.test(s)) return "Institutional";
+  if (/warehouse|industrial|manufactur/.test(s)) return "Industrial";
+  return "";
+}
+function inferDwelling(t) {
+  const s = t.toLowerCase();
+  if (/detached accessory dwelling|\bdadu\b|backyard cottage/.test(s)) return "Accessory Dwelling, Detached";
+  if (/attached accessory dwelling|\baadu\b/.test(s)) return "Accessory Dwelling, Attached";
+  if (/townhouse/.test(s)) return "Townhouse";
+  if (/rowhouse/.test(s)) return "Rowhouse";
+  if (/apartment/.test(s)) return "Apartment";
+  if (/single[- ]family (?:residence|dwelling|home)/.test(s)) return "Detached Single-Family";
+  return "";
+}
+function extractFields(text, form, fileName) {
+  const out = [];
+  const put = (k, v, how) => { v = String(v ?? "").trim(); if (v && !out.some(o => o.k === k)) out.push({ k, v, how, file: fileName }); };
+  // 1. fillable PDF form fields named like the city's columns
+  for (const [name, v] of Object.entries(form)) { const k = KEYMAP[clean(name)]; if (k && LABEL[k]) put(k, v, `form field “${name}”`); }
+  // 2. labeled lines
+  const L = (k, re, fix = x => x) => { const v = labeled(text, re); if (v) put(k, fix(v), "labeled on the form"); };
+  L("PermitNum", "permit (?:number|no\\.?|#)|project (?:number|no\\.?|#)|application (?:number|no\\.?)", v => (v.match(/\d{6,7}-[A-Z]{2}/i) || [""])[0].toUpperCase());
+  L("OriginalAddress1", "(?:site|project|property|job)\\s+address|address of (?:project|property)", v => v.split(/,|seattle/i)[0].trim().toUpperCase());
+  L("EstProjectCost", "(?:estimated\\s+)?(?:project|construction|job)\\s+(?:value|valuation|cost)|valuation", v => { const m = v.replace(/,/g, "").match(/\d+(?:\.\d+)?/); return m ? String(Math.round(+m[0])) : ""; });
+  L("PermitClass", "permit class|building class|use class", v => canon("permitclass", v));
+  L("PermitTypeDesc", "permit type|type of work|work type", v => canon("permittypedesc", v) );
+  L("HousingCategory", "housing category", v => canon("housingcategory", v));
+  L("Zoning", "zon(?:e|ing)(?: designation)?", v => (v.toUpperCase().match(/^(?:NR[123]|SF ?\d{4}|RSL|LR[123]|MR(?:-RG)?|HR|NC[123](?:P)?(?:-\d+(?:\s?\([^)]*\))?)?|C[12](?:-\d+)?|SM-[A-Z]+(?:\s?\d+)?|DMC(?:\s?\d+)?|IG[12](?:\s?U\/\d+)?|IB(?:\s?U\/\d+)?|IC(?:\s?\d+)?)\b/) || [""])[0]);
+  L("HousingUnitsAdded", "(?:dwelling |housing )?units? added|new (?:dwelling |housing )?units?|number of new units", v => (v.match(/\d+/) || [""])[0]);
+  L("HousingUnitsRemoved", "(?:dwelling |housing )?units? removed|units? demolished", v => (v.match(/\d+/) || [""])[0]);
+  L("DwellingUnitType", "dwelling unit type|unit type", v => canon("dwellingunittype", v));
+  L("RelatedMup", "related (?:land use|mup)(?: permit)?|land use permit|mup (?:number|#)", v => (v.match(/\d{6,7}-LU/i) || [""])[0].toUpperCase());
+  L("ContractorCompanyName", "contractor(?: company| name)?|general contractor", v => /^(n\/?a|none|tbd|owner)$/i.test(v) ? "" : v.toUpperCase());
+  L("StandardPlan", "pre-?approved (?:dadu )?plan|standard plan", v => normYesNo(/^y/i.test(v) ? "yes" : /^n/i.test(v) ? "no" : v));
+  const desc = text.match(/(?:description of (?:work|project)|scope of work|project description)\s*[:\-–]?\s*\n?([\s\S]{20,700}?)(?:\n\s*\n|\n[A-Z][A-Za-z /&()]{2,40}:)/i);
+  if (desc) put("Description", desc[1].replace(/\s+/g, " ").trim(), "labeled on the form");
+  // 3. patterns anywhere, then inference from the description
+  const pn = text.match(/\b(\d{6,7}-(?:CN|BK|DM|EX|GR|SP|LU))\b/); if (pn && pn[1].slice(-2) !== "LU") put("PermitNum", pn[1], "found in the text");
+  const mup = text.match(/\b(\d{6,7}-LU)\b/i); if (mup) put("RelatedMup", mup[1].toUpperCase(), "found in the text");
+  const addrLine = out.find(o => o.k === "OriginalAddress1");
+  const zip = (labeled(text, "zip(?: code)?").match(/98\d{3}/) || text.match(/\bSeattle,?\s+WA\s+(98\d{3})\b/i) || text.match(/\b(98[01]\d{2})\b/) || [])[0];
+  if (zip) put("OriginalZip", zip.match(/98\d{3}/)[0], "found in the text");
+  if (!addrLine) { const a = [...text.matchAll(ADDR_RE)][0]; if (a) put("OriginalAddress1", normAddr(a[1]), "found in the text"); }
+  const basis = (out.find(o => o.k === "Description") || {}).v || text.slice(0, 3000);
+  put("PermitTypeDesc", inferType(basis), "inferred from the description");
+  put("PermitClass", inferClass(basis), "inferred from the description");
+  put("DwellingUnitType", inferDwelling(basis), "inferred from the description");
+  if (/pre-?approved dadu/i.test(basis)) put("StandardPlan", "Yes", "inferred from the description");
+  return out;
+}
+function hardSurfaceSf(text) {
+  const m = text.match(/new (?:plus|and|\+|&) replaced hard surface[^\d\n]{0,30}([\d,]{2,})/i) || text.match(/([\d,]{2,})\s*(?:sq\.?\s?ft\.?|sf|square feet)\s+(?:of\s+)?new (?:plus|and|\+|&) replaced hard surface/i)
+    || text.match(/hard surface[^\d\n]{0,30}([\d,]{2,})\s*(?:sq\.?\s?ft\.?|sf|square feet)/i);
+  return m ? +m[1].replace(/,/g, "") : NaN;
+}
+
+/* ---------- SDCI screening & submittal checklists (seattle.gov, SDCI forms) ---------- */
+const SDCI_FORMS = "https://www.seattle.gov/documents/Departments/SDCI/Forms/";
+const D = {   // detection patterns for each document or sheet type
+  notes: /(architectural|structural|general)[\s\/&and]*(structural )?notes/i, landUse: /land use (?:\/ ?grading )?notes|zoning (?:analysis|summary|data)/i,
+  site: /\b(site|plot) plan\b/i, survey: /\b(licensed|topographic|topo|boundary) survey\b|\bsurvey\b.*(datum|contours)/i, floor: /\bfloor plans?\b/i,
+  elev: /\belevations?\b/i, sections: /\b(building|cross|wall)[ -]sections?\b/i, foundation: /\bfoundation plans?\b/i, framing: /\bframing plans?\b/i,
+  details: /\b(construction|structural|wall|typical) details\b/i, dwc: /drainage (?:and|&) wastewater control|\bDWC\b/i, csc: /construction stormwater control|\bCSC\b|soil amendment/i,
+  grading: /\bgrading plan\b|grading information/i, drainRpt: /\bdrainage report\b/i, geo: /geotechnical report|geotech(?:nical)? (?:study|engineering report)/i,
+  financial: /financial responsibility/i, agent: /(?:agent'?s )?letter of (?:agent )?authori[sz]ation/i,
+  energy: /(energy code|SEC|R401|C401)[^\n]{0,80}(compliance path|prescriptive|total ua|target ua|performance|component)|compliance path/i,
+  ua: /\bUA\b[^\n]{0,20}calc|target ua/i, heat: /(heating )?equipment sizing/i, kc: /king county sewage|capacity charge/i,
+  par: /preliminary assessment report|\bPAR\b/i, water: /water availability/i, osm: /on-?site stormwater management|\bOSM\b/i,
+  memo: /memorandum of drainage control/i, infil: /infiltration checklist/i, special: /special inspection/i, adu: /accessory dwelling unit[^\n]{0,30}(form|declaration|covenant)|\bADU (?:form|declaration)/i,
+  salvage: /salvage assessment/i, legal: /legal building site/i, shoring: /\bshoring\b/i, code: /\bcode analysis\b/i, roof: /\broof plan\b/i,
+  egress: /means of egress|exit(?:ing)? plan|egress plan/i, rcp: /reflected ceiling/i, calcs: /structural calc(?:ulation)?s/i, gravity: /gravity load|beam calc/i,
+  lateral: /lateral (?:engineered )?calc|lateral design/i, hood: /kitchen hood worksheet/i, presub: /pre-?submittal (?:conference |meeting )?minutes/i,
+  mech: /(cooling and heating|heating and cooling)[^\n]{0,20}calc/i, bldgId: /building id(?:entification)? plan/i,
+};
+const T = {   // triggers: true = applies, false = doesn't, null = can't tell from the documents
+  drainage: c => Number.isFinite(c.hs) ? c.hs >= 750 || c.eca : (c.eca ? true : null),
+  drainRpt: c => Number.isFinite(c.hs) ? c.hs >= 5000 : null,
+  newUnit: c => c.units > 0 || c.d.PermitTypeDesc === "New" && /single family|multifamily/i.test(c.d.PermitClass) ? true : (Number.isFinite(c.units) ? false : null),
+  eca: c => c.eca ? true : null,
+  adu: c => /accessory dwelling/i.test(c.d.DwellingUnitType) || /\b(a|d)?adu\b|accessory dwelling/i.test(c.d.Description) ? true : null,
+  mech: c => /mechanical permit|hvac|mechanical equipment|rooftop unit/i.test(c.text) ? true : null,
+  hood: c => /kitchen hood|type i(?:i)? hood|restaurant/i.test(c.text + " " + c.d.Description) ? true : null,
+  struct: c => /structural|beam|shear wall|foundation|framing/i.test(c.d.Description) ? true : null,
+  demo: c => /demolish|demolition/i.test(c.d.Description) ? true : null,
+  unknown: () => null,
+};
+const I = (label, det, when, why) => ({ label, det, when: when || null, why: why || "" });
+const CHECKLISTS = {
+  sfNew: { name: "New single-family residence or duplex", url: SDCI_FORMS + "ConstPermitCklistNewSFDuplex.pdf", items: [
+    I("Architectural / structural notes", "notes"), I("Land use notes", "landUse"), I("Site / plot plan", "site"), I("Foundation plan(s)", "foundation"),
+    I("Floor plan(s)", "floor"), I("Elevations", "elev"), I("Framing plan(s)", "framing"), I("Building cross sections", "sections"), I("Construction details", "details"),
+    I("Statement of Financial Responsibility form", "financial"), I("Energy Code compliance path identified on plans", "energy"), I("Heating equipment sizing calculation", "heat"),
+    I("King County Sewage Treatment Capacity Charge form", "kc", T.newUnit, "a new dwelling unit is being built"),
+    I("Drainage and Wastewater Control (DWC) plan", "dwc", T.drainage, "750 sq ft or more of new plus replaced hard surface, or an ECA site"),
+    I("Construction Stormwater Control and Soil Amendment (CSC/SOIL) plan", "csc", T.drainage, "750 sq ft or more of new plus replaced hard surface, or an ECA site"),
+    I("Drainage report", "drainRpt", T.drainRpt, "5,000 sq ft or more of new plus replaced hard surface"),
+    I("Geotechnical report", "geo", T.eca, "environmentally critical area (steep slope, landslide, liquefaction) on the site"),
+    I("Accessory dwelling unit (ADU) forms", "adu", T.adu, "the project includes an ADU"),
+    I("Agent's letter of authorization from owner", "agent", T.unknown, "someone other than the owner applies"),
+    I("Licensed topographic survey with 2-ft contours", "survey", T.unknown, "the building is within 2 ft of the height limit"),
+    I("Preliminary Assessment Report (PAR)", "par", T.unknown, "SPU asks for one for the site"), I("UA calculation (prescriptive target path)", "ua", T.unknown, "you use the target UA path"),
+    I("On-site Stormwater Management (OSM) calculator", "osm", T.drainage, "drainage review applies"), I("Memorandum of Drainage Control", "memo", T.unknown, "required by the drainage reviewer"),
+    I("Legal building site letter", "legal", T.unknown, "the lot's legal status is in question"), I("Salvage assessment", "salvage", T.demo, "a building is being demolished"),
+  ] },
+  sfAlt: { name: "Single-family addition or alteration", url: SDCI_FORMS + "ConstPermitCklistSFAddAlt.pdf", items: [
+    I("Architectural / structural notes", "notes"), I("Land use / grading notes", "landUse"), I("Site plan", "site"), I("Floor plans", "floor"), I("Exterior elevations", "elev"),
+    I("Building cross sections", "sections"), I("Statement of Financial Responsibility form", "financial"), I("Energy Code compliance path identified on plans", "energy"),
+    I("Foundation plans", "foundation", T.struct, "the work includes structural changes"), I("Framing plans", "framing", T.struct, "the work includes structural changes"),
+    I("Construction details (stairs, shear walls, footings…)", "details", T.struct, "the work includes structural changes"),
+    I("Beam calculations (gravity loads)", "gravity", T.struct, "beams or headers are added or changed"),
+    I("King County Sewage Treatment Capacity Charge form", "kc", T.newUnit, "a new accessory or primary dwelling unit is created"),
+    I("Standard DWC plan", "dwc", T.drainage, "750 sq ft or more of new plus replaced hard surface, or an ECA site"),
+    I("Standard CSC plan", "csc", T.drainage, "750 sq ft or more of new plus replaced hard surface, or an ECA site"),
+    I("Geotechnical report", "geo", T.eca, "ECA site or a deep cut at the property line"), I("Accessory dwelling unit (ADU) forms", "adu", T.adu, "the project adds an ADU"),
+    I("Agent's letter of authorization from owner", "agent", T.unknown, "someone other than the owner applies"),
+    I("Licensed survey per City datum", "survey", T.unknown, "existing non-conformities or a height calculation"),
+    I("Heating equipment sizing calculation", "heat", T.unknown, "heating equipment is added or replaced"),
+    I("Lateral calculations or prescriptive lateral design", "lateral", T.unknown, "walls or bracing change"), I("Salvage assessment", "salvage", T.demo, "demolition is part of the work"),
+  ] },
+  mfSmall: { name: "New small multifamily (townhouse / rowhouse)", url: SDCI_FORMS + "ConstPermitCklistSmallMF.pdf", items: [
+    I("Architectural and structural notes", "notes"), I("Land use notes", "landUse"), I("Plot / site plan", "site"), I("Licensed survey", "survey"), I("Floor plan(s)", "floor"),
+    I("Elevations", "elev"), I("Foundation plan(s)", "foundation"), I("Framing plan(s)", "framing"), I("Building cross sections", "sections"), I("Construction details", "details"),
+    I("Gravity load calculations", "gravity"), I("Lateral calculations", "lateral"), I("Financial Responsibility form", "financial"), I("Equipment sizing form for each unit", "heat"),
+    I("King County Sewage Treatment Capacity Charge form", "kc", T.newUnit, "new dwelling units are built"),
+    I("DWC plan", "dwc", T.drainage, "750 sq ft or more of new plus replaced hard surface"), I("CSC/SOIL plan", "csc", T.drainage, "750 sq ft or more of new plus replaced hard surface"),
+    I("Drainage report", "drainRpt", T.drainRpt, "5,000 sq ft or more of new plus replaced hard surface"), I("Geotechnical report", "geo", T.eca, "ECA site"),
+    I("Building ID plan", "bldgId", T.unknown, "more than one building on the site"), I("Shoring plans and details", "shoring", T.unknown, "excavation needs shoring"),
+    I("Letter of agent authorization", "agent", T.unknown, "someone other than the owner applies"), I("Memorandum of Drainage Control", "memo", T.unknown, "required by the drainage reviewer"),
+  ] },
+  commNew: { name: "New multifamily, commercial, mixed-use or industrial building", url: SDCI_FORMS + "ConstPermitCklistNewCommProject.pdf", items: [
+    I("Architectural notes", "notes"), I("Land use notes and documentation", "landUse"), I("Code analysis (land use and building)", "code"), I("Site / plot plan", "site"),
+    I("Roof plan", "roof"), I("Means of egress / exiting plan", "egress"), I("Floor plan(s)", "floor"), I("Building sections", "sections"), I("Elevations", "elev"),
+    I("Construction details", "details"), I("Structural calculations", "calcs"), I("Statement of Financial Responsibility form", "financial"),
+    I("Target UA calculations or system analysis", "ua"), I("Reflected ceiling plan", "rcp"),
+    I("DWC plan", "dwc", T.drainage, "750 sq ft or more of new plus replaced hard surface"), I("CSC/SOIL plan", "csc", T.drainage, "750 sq ft or more of new plus replaced hard surface"),
+    I("Drainage report", "drainRpt", T.drainRpt, "5,000 sq ft or more of new plus replaced hard surface"),
+    I("King County Sewage Treatment Capacity Charge form", "kc", T.newUnit, "new dwelling units or new plumbing fixtures"),
+    I("Cooling and heating calculations", "mech", T.mech, "a mechanical permit is included"), I("Kitchen hood worksheet (in the plan set)", "hood", T.hood, "the project has a Type I or Type II hood"),
+    I("Pre-submittal meeting minutes", "presub", T.unknown, "you held a pre-submittal conference"), I("Building ID plan", "bldgId", T.unknown, "more than one building on the site"),
+    I("Agent's letter of authorization from owner", "agent", T.unknown, "someone other than the owner applies"),
+  ] },
+  ti: { name: "Commercial tenant improvement", url: SDCI_FORMS + "ConstPermitCklistTenantImproveComm.pdf", items: [
+    I("Floor plan(s)", "floor"), I("Statement of Financial Responsibility form", "financial"), I("Target UA calculations", "ua"),
+    I("Energy Code compliance path identified on plans", "energy"),
+    I("Structural calculations, stamped", "calcs", T.struct, "structural work or new or replaced mechanical equipment"),
+    I("Cooling and heating calculations", "mech", T.mech, "a mechanical permit is included"),
+    I("Kitchen hood worksheet", "hood", T.hood, "the permit includes a kitchen hood"),
+    I("DWC plan", "dwc", T.drainage, "750 sq ft or more of new plus replaced hard surface"), I("CSC/SOIL plan", "csc", T.drainage, "750 sq ft or more of new plus replaced hard surface"),
+    I("Agent's letter of authorization from owner", "agent", T.unknown, "someone other than the owner applies"),
+    I("Pre-submittal meeting minutes", "presub", T.unknown, "you held a pre-submittal conference"),
+  ] },
+};
+function pickChecklist(d) {
+  const c = d.PermitClass.toLowerCase(), t = d.PermitTypeDesc.toLowerCase();
+  if (/single family/.test(c)) return /^new/.test(t) ? "sfNew" : /addition|alteration/.test(t) ? "sfAlt" : null;
+  if (/multifamily/.test(c) && /^new/.test(t)) return /townhouse|rowhouse/i.test(d.DwellingUnitType + " " + d.Description) ? "mfSmall" : "commNew";
+  if (/commercial|institutional|industrial|multifamily/.test(c)) return /^new/.test(t) ? "commNew" : /tenant|addition|alteration/.test(t) ? "ti" : null;
+  return null;
+}
+function where(det) {
+  const hits = [];
+  for (const f of DOCS.files) {
+    const pages = []; f.pages.forEach((p, i) => { if (D[det].test(p)) pages.push(i + 1); });
+    if (pages.length) hits.push(f.pages.length > 1 ? `${f.name} p.${pages.slice(0, 4).join(", ")}${pages.length > 4 ? "…" : ""}` : f.name);
+    else if (D[det].test(f.name)) hits.push(f.name);
+  }
+  return hits;
+}
+function runChecklist(d) {
+  const key = pickChecklist(d);
+  if (!key) return null;
+  const cl = CHECKLISTS[key];
+  const ctx = { d, text: DOCS.text, hs: DOCS.hardSurface, units: num(d.HousingUnitsAdded), eca: /\bECA\b|environmentally critical|steep slope|landslide|liquefaction|wetland/i.test(DOCS.text) };
+  const rows = cl.items.map(it => {
+    const hits = where(it.det);
+    const applies = it.when ? it.when(ctx) : true;
+    let st;
+    if (hits.length) st = "found";
+    else if (applies === true) st = "missing";
+    else if (applies === null) st = "confirm";
+    else st = "na";
+    return { ...it, st, hits, core: !it.when };
+  });
+  return { key, cl, rows };
+}
+
+/* ---------- mistakes SDCI publishes ---------- */
+const SRC_MF = "https://www.seattle.gov/documents/Departments/SDCI/About/TopMistakesMFPermits.pdf";
+const SRC_SCREEN = "https://www.seattle.gov/documents/Departments/SDCI/Forms/ConstPermitStandardsNewCommProject.pdf";
+function runMistakes(d) {
+  const R = [];
+  const add = (st, title, detail, src) => R.push({ st, title, detail, src });
+  const mf = /multifamily|commercial|institutional|industrial/i.test(d.PermitClass);
+  const newBldg = /^new/i.test(d.PermitTypeDesc);
+  // 1. one address, on every drawing sheet (application forms are skipped: they carry owner and agent addresses too)
+  const SHEET = /\bsheet\b|\b[ACSLMEPG]-?\d{1,2}\.\d{1,2}\b/i;
+  const CITY_ADDR = /^(700 (5TH|FIFTH) AVE)/;
+  const sheets = [];
+  DOCS.files.forEach(f => f.pages.forEach((p, i) => { if (SHEET.test(p)) sheets.push({ id: `${f.name}${f.pages.length > 1 ? " p." + (i + 1) : ""}`, p }); }));
+  const main = normAddr(d.OriginalAddress1 || "");
+  const key = main.split(" ").slice(0, 2).join(" ");
+  const addrs = new Map();
+  for (const s of sheets) for (const m of s.p.matchAll(ADDR_RE)) { const a = normAddr(m[1]); if (CITY_ADDR.test(a)) continue; if (!addrs.has(a)) addrs.set(a, []); addrs.get(a).push(s.id); }
+  const others = [...addrs.keys()].filter(a => main && a !== main && !a.startsWith(key));
+  const noAddr = main ? sheets.filter(s => !normAddr(s.p).includes(key)).map(s => s.id) : [];
+  if (sheets.length && main) {
+    if (others.length) add("fail", "A different address appears on the drawings", `The application says ${main}, but ${others.slice(0, 3).map(a => `${a} (${addrs.get(a).slice(0, 2).join(", ")})`).join("; ")} also appears. SDCI asks for one address, consistent across the legal description, site plan and every sheet (Tip 247).`, SRC_MF);
+    else add("pass", "One project address on the drawings", `Only ${main} appears on the ${sheets.length} drawing sheet${sheets.length > 1 ? "s" : ""}.`, SRC_MF);
+    if (noAddr.length) add("fail", `The address is missing from ${noAddr.length} sheet${noAddr.length > 1 ? "s" : ""}`, `SDCI's screening standards require the project address on all sheets. Missing on: ${noAddr.slice(0, 6).join(", ")}${noAddr.length > 6 ? "…" : ""}.`, SRC_SCREEN);
+    else add("pass", "Address shown on every sheet", `Checked ${sheets.length} drawing sheet${sheets.length > 1 ? "s" : ""}.`, SRC_SCREEN);
+  }
+  // 2. energy code path noted on the drawings
+  if (!/demolition|temporary|change of use/i.test(d.PermitTypeDesc)) {
+    if (D.energy.test(DOCS.text)) add("pass", "Energy Code compliance path is noted", "The documents name an Energy Code compliance path.", SRC_MF);
+    else add("fail", "No Energy Code compliance path on the drawings", "SDCI lists missing compliance-path notes among its most common mistakes (2021 Seattle Energy Code C401.2 for commercial and multifamily; the single-family checklist asks for it on the plans too).", SRC_MF);
+  }
+  // 3-6. multifamily / commercial land use items
+  if (mf && newBldg) {
+    if (/zoning analysis|code analysis|land use code (?:analysis|compliance)/i.test(DOCS.text)) add("pass", "Zoning / code analysis table included", "Found a zoning or code analysis in the documents.", SRC_MF);
+    else add("fail", "No zoning analysis table found", "Include a table showing how the project complies with the Land Use Code.", SRC_MF);
+    if (/\bFAR\b|floor area ratio/i.test(DOCS.text)) {
+      if (/floor area (?:plans?|diagrams?)|area plans?|gross floor area diagram/i.test(DOCS.text)) add("pass", "FAR is backed by floor area plans", "Found dimensioned floor area plans or diagrams.", SRC_MF);
+      else add("fail", "FAR is claimed without floor area plans", "Provide dimensioned floor area plans so the reviewer can verify the Floor Area Ratio calculation.", SRC_MF);
+    }
+    add("remind", "Label the use of every floor", "Label each floor plan with its use under the Land Use Code, and explain any code exceptions you rely on (FAR, height, setbacks).", SRC_MF);
+    add("remind", "List SDCI-assigned addresses on the water service plan", "SPU reviewers check that the site plan shows existing and proposed water services, utilities and trees, with SDCI-assigned addresses.", SRC_MF);
+    add("remind", "Fire access and water supply", "Verify adequate water supply for sprinklers and emergency vehicle access before submitting.", SRC_MF);
+  }
+  // 7. kitchen hood worksheet inside the plan set
+  if (T.hood({ text: DOCS.text, d })) {
+    if (D.hood.test(DOCS.text)) add("pass", "Kitchen hood worksheet included", "Found the SDCI Commercial Kitchen Hood Worksheet.", SRC_MF);
+    else add("fail", "Kitchen hood worksheet missing", "Projects with Type I or II hoods need SDCI's Commercial Kitchen Hood Worksheet as part of the plan set, not uploaded separately.", SRC_MF);
+  }
+  // 8. geotech report vs. design
+  if (D.geo.test(DOCS.text)) add("remind", "Match the design to the geotechnical report", "Common errors: earth pressures applied incorrectly, subgrade preparation left off the plans, foundations that don't reach the bearing layer.", SRC_MF);
+  // 9. drawings agree (single-family screening standard)
+  if (/single family/i.test(d.PermitClass)) add("remind", "Plot plan, floor plans and elevations must agree", "Screeners check that dimensions, setbacks and heights match across sheets.", SRC_SCREEN);
+  return R;
+}
+
+/* ---------- upload handler + render ---------- */
+async function handleDocs(files) {
+  files = [...files].filter(f => DOC_EXT.test(f.name) || f.type === "application/pdf");
+  if (!files.length) return;
+  status(`Reading ${files.length} document${files.length > 1 ? "s" : ""}… (in your browser; nothing is uploaded)`);
+  const read = [];
+  try {
+    for (const f of files) {
+      if (f.size > 60e6) { status(`${f.name} is over 60 MB. Split the plan set and try again.`, true); return; }
+      const r = await readDoc(f);
+      read.push({ name: f.name, pages: r.pages, form: r.form });
+    }
+  } catch (e) { status(`Couldn't read the documents: ${e.message}.`, true); return; }
+  const text = read.map(r => r.pages.join("\n")).join("\n\n");
+  if (text.replace(/\s/g, "").length < 40) { status("These files have almost no readable text. Scanned drawings need OCR first; export the PDF from your CAD or word processor instead.", true); }
+  const fields = [];
+  for (const r of read) for (const f of extractFields(r.pages.join("\n"), r.form, r.name)) if (!fields.some(x => x.k === f.k)) fields.push(f);
+  DOCS = { files: read.map(({ name, pages }) => ({ name, pages })), text, fields, hardSurface: hardSurfaceSf(text) };
+  const appFields = fields.filter(f => !/inferred/.test(f.how));
+  if (appFields.length >= 3 || !getDraft().PermitClass) {
+    const rec = {}; for (const f of fields) rec[f.k] = f.v;
+    load(rec, `from ${read.map(r => r.name).join(", ")}`); loaded = null; run();
+  } else run();
+  $("docCard").hidden = false;
+  status(`Read ${read.length} document${read.length > 1 ? "s" : ""} (${read.reduce((s, r) => s + r.pages.length, 0)} pages). Filled ${fields.length} fields; see the submittal check.`);
+  $("docCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+const CHIP = { found: ["ok", "Found"], missing: ["bad", "Missing"], confirm: ["ask", "If it applies"], na: ["na", "Not needed"], pass: ["ok", "OK"], fail: ["bad", "Fix"], remind: ["ask", "Check"] };
+function renderDocs() {
+  const card = $("docCard");
+  if (!DOCS) { card.hidden = true; return; }
+  const d = getDraft();
+  $("docSub").textContent = `${DOCS.files.length} file${DOCS.files.length > 1 ? "s" : ""}, ${DOCS.files.reduce((s, f) => s + f.pages.length, 0)} pages, read in your browser`;
+  $("docFields").innerHTML = DOCS.fields.length
+    ? `<table class="dtab"><tbody>${DOCS.fields.map(f => `<tr><th>${esc(LABEL[f.k] || f.k)}</th><td>${esc(f.k === "EstProjectCost" && num(f.v) ? money(num(f.v)) : f.v.length > 70 ? f.v.slice(0, 70) + "…" : f.v)}</td><td class="how">${esc(f.how)}</td></tr>`).join("")}</tbody></table>` +
+      (Number.isFinite(DOCS.hardSurface) ? `<p class="drv-foot">New plus replaced hard surface: ${DOCS.hardSurface.toLocaleString()} sq ft (drives the drainage requirements below).</p>` : "")
+    : `<p class="drv-foot">No application fields found in the text. The checks below still run on the documents.</p>`;
+  const cl = runChecklist(d);
+  if (!cl) {
+    $("docList").innerHTML = `<p class="drv-foot">${d.PermitClass && d.PermitTypeDesc
+      ? `SDCI publishes screening checklists for new buildings, single-family additions and commercial tenant improvements; there isn't one here for ${esc(d.PermitClass)} · ${esc(d.PermitTypeDesc)}.`
+      : `Fill in the permit class and permit type on the form (they weren't in your documents) to pick SDCI's checklist for this kind of project.`} See <a href="https://www.seattle.gov/sdci/permits/forms" target="_blank" rel="noopener">SDCI forms</a>.</p>`;
+    $("docListH").textContent = "SDCI submittal checklist";
+  } else {
+    const shown = cl.rows.filter(r => r.st !== "na");
+    const n = s => shown.filter(r => r.st === s).length;
+    $("docListH").innerHTML = `SDCI checklist: ${esc(cl.cl.name)} <a class="src" href="${cl.cl.url}" target="_blank" rel="noopener">official PDF</a>`;
+    const order = { missing: 0, found: 1, confirm: 2 };
+    const row = r => `<li class="ck"><span class="chip ${CHIP[r.st][0]}">${CHIP[r.st][1]}</span><span class="t">${esc(r.label)}</span>` +
+      `<span class="d">${r.st === "found" ? "In " + esc(r.hits.slice(0, 3).join(", ")) : r.st === "missing" ? (r.core ? "Not found in your documents. Usually required for this permit type." : "Required here because " + esc(r.why) + ". Not found in your documents.") : "Needed if " + esc(r.why) + "."}</span></li>`;
+    const main = shown.filter(r => r.st !== "confirm").sort((a, b) => order[a.st] - order[b.st]);
+    const conf = shown.filter(r => r.st === "confirm");
+    $("docList").innerHTML = `<p class="cksum"><b class="bad">${n("missing")}</b> missing · <b class="ok">${n("found")}</b> found · <b class="ask">${n("confirm")}</b> to confirm</p>` +
+      `<ul class="cklist">${main.map(row).join("")}</ul>` +
+      (conf.length ? `<details class="ckmore"><summary>${conf.length} more items to include only if they apply</summary><ul class="cklist">${conf.map(row).join("")}</ul></details>` : "");
+  }
+  const mk = runMistakes(d);
+  $("docMistakes").innerHTML = mk.length ? `<ul class="cklist">${mk.sort((a, b) => ({ fail: 0, remind: 2, pass: 1 }[a.st] - { fail: 0, remind: 2, pass: 1 }[b.st])).map(r =>
+    `<li class="ck"><span class="chip ${CHIP[r.st][0]}">${CHIP[r.st][1]}</span><span class="t">${esc(r.title)}</span><span class="d">${esc(r.detail)} <a class="src" href="${r.src}" target="_blank" rel="noopener">source</a></span></li>`).join("")}</ul>` : "";
+  card.hidden = false;
+}
+
+/* ---------- boot ---------- */
+buildForm(); buildLists(); renderSamples(); selfTest(); renderAbout();
+$("lookupBtn").onclick = lookup;
+$("lookup").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); lookup(); } });
+$("fileIn").onchange = e => { handleFile(e.target.files[0]); e.target.value = ""; };
+$("docIn").onchange = e => { handleDocs(e.target.files); e.target.value = ""; };
+$("modelIn").onchange = e => { loadModel(e.target.files[0]); e.target.value = ""; };
+$("clearBtn").onclick = () => { loaded = null; DOCS = null; load({}, ""); $("rowPick").hidden = true; status("Blank application. Fill in the fields the way you would on the SDCI portal."); };
+$("form").addEventListener("submit", e => e.preventDefault());
+const jump = e => {
+  const li = e.target.closest(".issue"); if (!li) return;
+  if (e.type === "keydown" && e.key !== "Enter") return;
+  const w = document.querySelector(`.f[data-field="${li.dataset.f}"]`); if (!w) return;
+  w.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  w.classList.remove("flash"); void w.offsetWidth; w.classList.add("flash");
+  w.querySelector("input,select,textarea").focus({ preventScroll: true });
+};
+$("issues").addEventListener("click", jump); $("issues").addEventListener("keydown", jump);
+["dragenter", "dragover"].forEach(t => document.addEventListener(t, e => { if (e.dataTransfer?.types?.includes("Files")) { e.preventDefault(); document.body.classList.add("dragging"); } }));
+["dragleave", "drop"].forEach(t => document.addEventListener(t, e => { if (t === "dragleave" && e.relatedTarget) return; document.body.classList.remove("dragging"); }));
+document.addEventListener("drop", e => { const fs = [...(e.dataTransfer?.files || [])]; if (!fs.length) return; e.preventDefault(); if (fs.some(f => DOC_EXT.test(f.name))) handleDocs(fs); else handleFile(fs[0]); });
+load(SAMPLES[0], "sample");
+status("Loaded a real permit from the city's records. Edit any field, pick another sample, or load your own.");
+</script>
+
+</html>

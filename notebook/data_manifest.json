@@ -1,0 +1,14 @@
+{
+  "plan_review": {
+    "file": "plan_review.csv",
+    "bytes": 262774407,
+    "md5": "7d481e539ab4664fbfcf598d13e016f0",
+    "rows": 350076
+  },
+  "building_permits": {
+    "file": "building_permits.csv",
+    "bytes": 112285847,
+    "md5": "d9ab64211de6bb7beb43450d7cf6ee42",
+    "rows": 194640
+  }
+}
